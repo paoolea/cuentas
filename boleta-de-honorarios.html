@@ -5,76 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calculadora de boleta de honorarios</title>
   <meta name="description" content="Calcula el bruto, el líquido y la retención de tu boleta de honorarios en Chile, desde 2027.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gilda+Display&display=swap">
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <main>
-    <nav aria-label="Herramientas">
-      <a href="index.html">Herramientas</a>
-      <a href="boleta-de-honorarios.html" aria-current="page">Boleta de honorarios</a>
-      <a href="factura-con-iva.html">Factura con IVA</a>
+    <nav class="menu-sitio" aria-label="Herramientas">
+      <a href="index.html">Inicio</a>
+      <a href="boleta-de-honorarios.html" aria-current="page">Boleta</a>
+      <a href="factura-con-iva.html">IVA</a>
+      <a href="emitir-boleta-sii.html">Tutorial</a>
     </nav>
-    <h1>Boleta de honorarios</h1>
-    <p class="suave">Escribe el monto que acordaste y mira cuánto cobrar y cuánto recibes.</p>
-    <div class="monto">
-      <label for="monto">Monto en pesos</label>
-      <div class="fila-monto">
-        <div class="caja"><span class="suave" aria-hidden="true">$</span><input id="monto" inputmode="numeric" autocomplete="off" placeholder="0" autofocus></div>
-        <button type="button" id="borrar">Borrar</button>
+    <div class="calculadora">
+      <div class="entrada">
+        <h1 class="entra">Boleta de honorarios</h1>
+        <div class="centro">
+          <div class="monto entra" style="--n:1">
+            <label for="monto">Monto en pesos</label>
+            <div class="caja"><span aria-hidden="true">$</span><input id="monto" inputmode="numeric" autocomplete="off" placeholder="0" autofocus></div>
+            <button type="button" id="borrar">Borrar</button>
+          </div>
+          <fieldset class="entra" style="--n:2">
+            <legend>Porcentaje de retención</legend>
+            <label class="tasa"><input type="radio" name="tasa" value="2027" autocomplete="off" checked><span>16% (2027)</span></label>
+            <label class="tasa"><input type="radio" name="tasa" value="2028" autocomplete="off"><span>17% (2028 en adelante)</span></label>
+          </fieldset>
+        </div>
+        <p class="pie entra" style="--n:3">Porcentajes según el <a href="https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html">calendario del SII</a>. El cálculo se hace en tu navegador y no se guarda ni se envía. <a href="emitir-boleta-sii.html">¿Primera boleta? Mira el tutorial</a>.</p>
+      </div>
+      <div class="carta resultados entra" style="--n:1">
+        <section class="tarjeta entra" style="--n:3">
+          <div><h2>Si el monto es líquido</h2><p class="tenue">Es lo que quieres recibir</p></div>
+          <dl>
+            <div class="dato principal">
+              <dt id="a-bruto">Haz la boleta por</dt>
+              <dd data-valor="a.bruto">$ 0</dd>
+              <dd class="accion"><button type="button" data-copiar="a.bruto" aria-describedby="a-bruto">Copiar</button></dd>
+            </div>
+            <div class="reparto crece" aria-hidden="true"><span>Para ti</span><span><b class="con-16">16%</b><b class="con-17">17%</b></span></div>
+            <div class="dato">
+              <dt id="a-retencion">Retención</dt>
+              <dd data-valor="a.retencion">$ 0</dd>
+              <dd class="accion"><button type="button" data-copiar="a.retencion" aria-describedby="a-retencion">Copiar</button></dd>
+            </div>
+            <div class="dato">
+              <dt id="a-liquido">Recibes</dt>
+              <dd data-valor="a.liquido">$ 0</dd>
+              <dd class="accion"><button type="button" data-copiar="a.liquido" aria-describedby="a-liquido">Copiar</button></dd>
+            </div>
+          </dl>
+        </section>
+        <section class="tarjeta entra" style="--n:4">
+          <div><h2>Si el monto es bruto</h2><p class="tenue">Es el total de la boleta</p></div>
+          <dl>
+            <div class="dato principal">
+              <dt id="b-liquido">Recibes</dt>
+              <dd data-valor="b.liquido">$ 0</dd>
+              <dd class="accion"><button type="button" data-copiar="b.liquido" aria-describedby="b-liquido">Copiar</button></dd>
+            </div>
+            <div class="reparto crece" aria-hidden="true"><span>Para ti</span><span><b class="con-16">16%</b><b class="con-17">17%</b></span></div>
+            <div class="dato">
+              <dt id="b-retencion">Retención</dt>
+              <dd data-valor="b.retencion">$ 0</dd>
+              <dd class="accion"><button type="button" data-copiar="b.retencion" aria-describedby="b-retencion">Copiar</button></dd>
+            </div>
+            <div class="dato">
+              <dt id="b-bruto">Haz la boleta por</dt>
+              <dd data-valor="b.bruto">$ 0</dd>
+              <dd class="accion"><button type="button" data-copiar="b.bruto" aria-describedby="b-bruto">Copiar</button></dd>
+            </div>
+          </dl>
+        </section>
       </div>
     </div>
-    <fieldset>
-      <legend>Porcentaje de retención</legend>
-      <label class="tasa"><input type="radio" name="tasa" value="2027" autocomplete="off" checked><span>16% (2027)</span></label>
-      <label class="tasa"><input type="radio" name="tasa" value="2028" autocomplete="off"><span>17% (2028 en adelante)</span></label>
-    </fieldset>
-    <div class="tarjetas">
-      <section class="tarjeta">
-        <h2>Si el monto es líquido</h2>
-        <p class="suave">Es lo que quieres recibir</p>
-        <dl>
-          <div class="dato principal">
-            <dt>Haz la boleta por</dt>
-            <dd data-valor="a.bruto">$ 0</dd>
-            <dd class="accion"><button type="button" data-copiar="a.bruto">Copiar</button></dd>
-          </div>
-          <div class="dato">
-            <dt>Retención</dt>
-            <dd data-valor="a.retencion">$ 0</dd>
-            <dd class="accion"><button type="button" data-copiar="a.retencion">Copiar</button></dd>
-          </div>
-          <div class="dato">
-            <dt>Recibes</dt>
-            <dd data-valor="a.liquido">$ 0</dd>
-            <dd class="accion"><button type="button" data-copiar="a.liquido">Copiar</button></dd>
-          </div>
-        </dl>
-      </section>
-      <section class="tarjeta">
-        <h2>Si el monto es bruto</h2>
-        <p class="suave">Es el total de la boleta</p>
-        <dl>
-          <div class="dato principal">
-            <dt>Recibes</dt>
-            <dd data-valor="b.liquido">$ 0</dd>
-            <dd class="accion"><button type="button" data-copiar="b.liquido">Copiar</button></dd>
-          </div>
-          <div class="dato">
-            <dt>Retención</dt>
-            <dd data-valor="b.retencion">$ 0</dd>
-            <dd class="accion"><button type="button" data-copiar="b.retencion">Copiar</button></dd>
-          </div>
-          <div class="dato">
-            <dt>Haz la boleta por</dt>
-            <dd data-valor="b.bruto">$ 0</dd>
-            <dd class="accion"><button type="button" data-copiar="b.bruto">Copiar</button></dd>
-          </div>
-        </dl>
-      </section>
-    </div>
-    <p class="pie suave">Porcentajes según el <a href="https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html">calendario del SII</a>. El cálculo se hace en tu navegador y no se guarda ni se envía.</p>
   </main>
   <script src="calculos.js"></script>
   <script src="pagina.js"></script>
+  <script src="movimiento.js"></script>
 </body>
 </html>
