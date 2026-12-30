@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de factura con IVA</title>
+  <meta name="description" content="Calcula neto, IVA y total de una factura en Chile, con IVA incluido o más IVA.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Herramientas">
+      <a href="index.html">Herramientas</a>
+      <a href="boleta-de-honorarios.html">Boleta de honorarios</a>
+      <a href="factura-con-iva.html" aria-current="page">Factura con IVA</a>
+    </nav>
+    <h1>Factura con IVA</h1>
+    <p class="suave">Escribe un monto y mira el resultado si es más IVA o con IVA incluido.</p>
+    <div class="monto">
+      <label for="monto">Monto en pesos</label>
+      <div class="fila-monto">
+        <div class="caja"><span class="suave" aria-hidden="true">$</span><input id="monto" inputmode="numeric" autocomplete="off" placeholder="0" autofocus></div>
+        <button type="button" id="borrar">Borrar</button>
+      </div>
+    </div>
+    <div class="tarjetas">
+      <section class="tarjeta">
+        <h2>Si el monto es más IVA</h2>
+        <p class="suave">Es el neto, sin IVA</p>
+        <dl>
+          <div class="dato principal">
+            <dt>Total con IVA</dt>
+            <dd data-valor="a.total">$ 0</dd>
+            <dd class="accion"><button type="button" data-copiar="a.total">Copiar</button></dd>
+          </div>
+          <div class="dato">
+            <dt>IVA 19%</dt>
+            <dd data-valor="a.iva">$ 0</dd>
+            <dd class="accion"><button type="button" data-copiar="a.iva">Copiar</button></dd>
+          </div>
+          <div class="dato">
+            <dt>Neto</dt>
+            <dd data-valor="a.neto">$ 0</dd>
+            <dd class="accion"><button type="button" data-copiar="a.neto">Copiar</button></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="tarjeta">
+        <h2>Si el monto es IVA incluido</h2>
+        <p class="suave">Es el total que se paga</p>
+        <dl>
+          <div class="dato principal">
+            <dt>Neto</dt>
+            <dd data-valor="b.neto">$ 0</dd>
+            <dd class="accion"><button type="button" data-copiar="b.neto">Copiar</button></dd>
+          </div>
+          <div class="dato">
+            <dt>IVA 19%</dt>
+            <dd data-valor="b.iva">$ 0</dd>
+            <dd class="accion"><button type="button" data-copiar="b.iva">Copiar</button></dd>
+          </div>
+          <div class="dato">
+            <dt>Total con IVA</dt>
+            <dd data-valor="b.total">$ 0</dd>
+            <dd class="accion"><button type="button" data-copiar="b.total">Copiar</button></dd>
+          </div>
+        </dl>
+        <p id="nota" class="suave" role="status"></p>
+      </section>
+    </div>
+    <p class="pie suave">IVA de 19%. El cálculo se hace en tu navegador y no se guarda ni se envía.</p>
+  </main>
+  <script src="calculos.js"></script>
+  <script src="pagina.js"></script>
+</body>
+</html>
