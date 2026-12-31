@@ -84,10 +84,12 @@ legend { padding: 0; margin-bottom: .5rem; }
 .principal .accion { grid-row: 1; }
 .principal button { background: var(--claro); color: var(--tinta); border-color: var(--claro); }
 .principal button:hover { background: var(--senal); border-color: var(--senal); color: var(--tinta); }
-/* Barra: qué parte del total es impuesto */
-.reparto { display: flex; gap: 4px; height: 2.9rem; font-size: .82rem; }
-.reparto span { display: grid; align-items: center; padding: 0 .8rem; border-radius: .7rem; white-space: nowrap; overflow: hidden; flex: 1; background: var(--claro); color: var(--tinta); }
-.reparto span + span { flex: 0 0 var(--impuesto, 16%); min-width: 3.7rem; padding: 0; justify-items: center; background: var(--senal); transition: flex-basis .5s var(--curva); }
+/* Barra: qué parte del total es impuesto. Va primero el impuesto, con los nombres arriba */
+.reparto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem .75rem; padding-bottom: 1.1rem; font-size: .82rem; }
+.reparto span { display: grid; }
+.reparto span:first-child { color: var(--senal); }
+.reparto b { font-weight: 400; }
+.reparto::after { content: ""; flex: 0 0 100%; height: .5rem; border-radius: 99px; background: linear-gradient(var(--senal), var(--senal)) no-repeat 0 / var(--impuesto, 16%) 100% var(--claro); transition: background-size .5s var(--curva); }
 .con-17, .con-16 { grid-area: 1 / 1; }
 .con-17 { visibility: hidden; }
 main:has(input[value="2028"]:checked) { --impuesto: 17%; }
@@ -155,4 +157,4 @@ main:has(input[value="2028"]:checked) .con-16 { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @keyframes entra { from { opacity: 0; translate: 0 34px; } }
-@keyframes crece { from { clip-path: inset(0 100% 0 0 round .7rem); } }
+@keyframes crece { from { clip-path: inset(0 100% 0 0); } }
