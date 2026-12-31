@@ -3,6 +3,9 @@
 .renta [hidden] { display: none !important; }
 .chico .caja { font-size: clamp(1.6rem, 9cqi, 2.2rem); }
 .con-sueldo { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; }
+.otros { display: grid; gap: 1.6rem; }
+.otro { display: grid; gap: .9rem; padding-left: 1.1rem; border-left: 2px solid var(--gris2); }
+.otro > p { font-size: .82rem; color: var(--suave); margin-top: -.3rem; }
 .elige { display: flex; align-items: center; gap: .7rem; font-size: .82rem; color: var(--suave); }
 select { font: 500 .85rem var(--mono); color: var(--tinta); min-height: 2.75rem; padding: 0 2.4rem 0 1.1rem; border: 1px solid #10191640; border-radius: 99px; appearance: none; cursor: pointer;
   background: var(--gris) no-repeat right .9rem center / 1rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101916' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
@@ -33,5 +36,5 @@ select { font: 500 .85rem var(--mono); color: var(--tinta); min-height: 2.75rem;
 .corte { height: 1.4rem; }
 .renta ul { margin: 0; padding: 0; list-style: none; font-size: .88rem; } .renta li { border-top: 1px solid var(--linea); padding: .55rem 0; }
 @media (min-width: 58rem) {
-  .renta .resultados { grid-template-columns: 1fr 1fr; } .renta section.tarjeta { grid-column: 1 / -1; }
+  .renta .resultados { grid-template-columns: 1fr 1fr; align-self: start; position: sticky; top: 1rem; } .renta section.tarjeta { grid-column: 1 / -1; }
 }

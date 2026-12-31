@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulador de renta</title>
-  <meta name="description" content="Estima si te devuelven o te toca pagar en la Operación Renta 2027 de Chile, con boletas de honorarios y sueldo.">
+  <meta name="description" content="Estima si te devuelven o te toca pagar en la Operación Renta 2027 de Chile, con boletas, sueldo, arriendos e inversiones.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
   <meta property="og:site_name" content="Herramientas de contabilidad">
   <meta property="og:title" content="Simulador de renta">
-  <meta property="og:description" content="Estima si te devuelven o te toca pagar en la Operación Renta 2027 de Chile, con boletas de honorarios y sueldo.">
+  <meta property="og:description" content="Estima si te devuelven o te toca pagar en la Operación Renta 2027 de Chile, con boletas, sueldo, arriendos e inversiones.">
   <meta property="og:url" content="https://paoolea.github.io/cuentas/simulador-de-renta.html">
   <meta property="og:image" content="https://paoolea.github.io/cuentas/imagen/compartir.png">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
       <details name="menu">
         <summary>Boletas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="submenu">
-          <a href="cuanto-cobrar.html">Cuánto cobrar<small>Tu hora y tu proyecto</small></a>
+          <a href="cuanto-cobrar.html">Cuánto cobrar<small>El precio de un proyecto</small></a>
           <a href="boleta-de-honorarios.html">Calcular una boleta<small>Líquido y bruto</small></a>
           <a href="emitir-boleta-sii.html">Hacer una boleta<small>Tutorial</small></a>
         </div>
@@ -46,7 +46,7 @@
       <details name="menu" class="aqui">
         <summary>Renta<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="submenu">
-          <a href="simulador-de-renta.html" aria-current="page">Simular mi renta<small>Devolución o pago, con boletas</small></a>
+          <a href="simulador-de-renta.html" aria-current="page">Simular mi renta<small>Devolución o pago</small></a>
         </div>
       </details>
       <a class="al-dicc" href="diccionario.html" aria-label="Diccionario"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12"/></svg><span>Diccionario</span></a>
@@ -71,16 +71,70 @@
             </div>
             <div class="elige"><label for="meses">Meses</label><select id="meses" autocomplete="off"></select></div>
           </div>
-          <fieldset class="entra" style="--n:3" aria-describedby="que-es">
+          <fieldset class="entra" style="--n:3">
+            <legend>¿Tuviste otros ingresos?</legend>
+            <label class="tasa"><input type="checkbox" name="otros" value="plataformas" autocomplete="off"><span>Plataformas digitales</span></label>
+            <label class="tasa"><input type="checkbox" name="otros" value="arriendos" autocomplete="off"><span>Arriendos</span></label>
+            <label class="tasa"><input type="checkbox" name="otros" value="intereses" autocomplete="off"><span>Intereses</span></label>
+            <label class="tasa"><input type="checkbox" name="otros" value="fondos" autocomplete="off"><span>Fondos mutuos y acciones</span></label>
+            <label class="tasa"><input type="checkbox" name="otros" value="ganancias" autocomplete="off"><span>Criptoactivos y extranjero</span></label>
+          </fieldset>
+          <div class="otros" hidden>
+            <div class="otro" data-otro="plataformas" hidden>
+              <div class="monto chico">
+                <label for="plataformas">Plataformas digitales: lo que te llegó, en pesos</label>
+                <div class="caja"><span aria-hidden="true">$</span><input id="plataformas" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              </div>
+              <p>Lo que te pagan tus seguidores por Patreon, YouTube o Twitch. Va como boleta de honorarios, sin la comisión. Si ya lo sumaste en tus boletas, no lo repitas.</p>
+              <fieldset>
+                <legend>¿Pagaste el 15,25% cada mes en el SII?</legend>
+                <label class="tasa"><input type="radio" name="ppm" value="si" autocomplete="off"><span>Sí</span></label>
+                <label class="tasa"><input type="radio" name="ppm" value="no" autocomplete="off" checked><span>No</span></label>
+              </fieldset>
+            </div>
+            <div class="otro" data-otro="arriendos" hidden>
+              <div class="monto chico">
+                <label for="arriendos">Arriendos de 2026</label>
+                <div class="caja"><span aria-hidden="true">$</span><input id="arriendos" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              </div>
+              <p>El total, sin descontar gastos. No sumes tus dos primeras viviendas DFL 2.</p>
+              <div class="monto chico">
+                <label for="contribuciones">Contribuciones que pagaste por esa propiedad</label>
+                <div class="caja"><span aria-hidden="true">$</span><input id="contribuciones" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              </div>
+            </div>
+            <div class="otro" data-otro="intereses" hidden>
+              <div class="monto chico">
+                <label for="intereses">Intereses ganados en 2026</label>
+                <div class="caja"><span aria-hidden="true">$</span><input id="intereses" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              </div>
+              <p>Depósitos a plazo y cuentas. Usa el interés real de tu certificado.</p>
+            </div>
+            <div class="otro" data-otro="fondos" hidden>
+              <div class="monto chico">
+                <label for="fondos">Fondos mutuos y acciones: ganancia al vender en 2026</label>
+                <div class="caja"><span aria-hidden="true">$</span><input id="fondos" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              </div>
+              <p>Los chilenos del artículo 107 pagan 10% aparte. Si tu certificado dice artículo 108, va en Criptoactivos y extranjero.</p>
+            </div>
+            <div class="otro" data-otro="ganancias" hidden>
+              <div class="monto chico">
+                <label for="ganancias">Criptoactivos y extranjero: ganancia al vender en 2026</label>
+                <div class="caja"><span aria-hidden="true">$</span><input id="ganancias" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              </div>
+              <p>Criptomonedas, acciones de otros países y fondos del artículo 108. Es venta menos compra.</p>
+            </div>
+          </div>
+          <fieldset class="entra" style="--n:4" aria-describedby="que-es">
             <legend>Tus cotizaciones</legend>
             <label class="tasa"><input type="radio" name="cobertura" value="total" autocomplete="off" checked><span>Total</span></label>
             <label class="tasa"><input type="radio" name="cobertura" value="parcial" autocomplete="off"><span>Parcial</span></label>
             <label class="tasa"><input type="radio" name="cobertura" value="no" autocomplete="off"><span>No me toca</span></label>
             <p id="que-es"></p>
           </fieldset>
-          <div class="elige entra" style="--n:4"><label for="afp">AFP</label><select id="afp" autocomplete="off"></select></div>
+          <div class="elige entra" style="--n:5"><label for="afp">AFP</label><select id="afp" autocomplete="off"></select></div>
         </div>
-        <p class="pie entra" style="--n:5">Es una estimación, no el resultado oficial: ese lo calcula el <a href="https://www.sii.cl">SII</a> en abril de 2027. Todo se calcula en tu navegador y no se guarda ni se envía. <a href="terminos.html">Términos y condiciones</a>.</p>
+        <p class="pie entra" style="--n:6">Es una estimación, no el resultado oficial: ese lo calcula el <a href="https://www.sii.cl">SII</a> en abril de 2027. Todo se calcula en tu navegador y no se guarda ni se envía. <a href="terminos.html">Términos y condiciones</a>.</p>
       </div>
       <div class="carta resultados entra" style="--n:1">
         <section class="tarjeta">
@@ -89,7 +143,7 @@
           <div id="comparar" hidden></div>
         </section>
         <section class="tarjeta">
-          <h2>A dónde va tu retención</h2>
+          <h2 id="titulo-flujo">A dónde va tu retención</h2>
           <div id="flujo" aria-hidden="true"></div>
           <p class="tenue" id="aviso-caso" aria-live="polite"></p>
         </section>
@@ -100,14 +154,16 @@
         <details class="tarjeta">
           <summary><h2>Qué no incluye</h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul>
-            <li>Inversiones, arriendos, retiros de empresas y pensiones</li>
+            <li>Dividendos, retiros de empresas y pensiones</li>
+            <li>Venta de propiedades y arriendos amoblados, que llevan IVA</li>
+            <li>Pérdidas en inversiones e impuestos pagados en otro país</li>
             <li>Rebajas por hijos en el colegio, crédito hipotecario, APV o donaciones</li>
             <li>Gastos efectivos: usa el 30% de gastos presuntos</li>
             <li>Reajuste por inflación de cada boleta y sueldo</li>
-            <li>Deudas, cotizaciones atrasadas y pagos provisionales tuyos</li>
+            <li>Deudas, multas, intereses y cotizaciones atrasadas</li>
             <li>El adicional por accidentes, de 0% a 3,4% según tu actividad</li>
           </ul>
-          <p class="tenue">Valores a diciembre de 2026: <a href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm">UTA del SII</a>, <a href="https://www.previred.com/indicadores-previsionales/">Previred</a> y <a href="https://previsionsocial.gob.cl/ley-honorarios/que-dice-la-ley/">Previsión Social</a>. Los tramos son provisorios: salen de la ley y esa UTA, porque el SII aún no publica la tabla de 2027.</p>
+          <p class="tenue">Valores a diciembre de 2026: <a href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm">UTA del SII</a>, <a href="https://www.previred.com/indicadores-previsionales/">Previred</a>, <a href="https://previsionsocial.gob.cl/ley-honorarios/que-dice-la-ley/">Previsión Social</a> y la <a href="https://www.bcn.cl/leychile/navegar?idNorma=6368">Ley de la Renta</a>. Los tramos son provisorios: salen de la ley y esa UTA, porque el SII aún no publica la tabla de 2027.</p>
         </details>
       </div>
     </div>

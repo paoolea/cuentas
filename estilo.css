@@ -179,11 +179,10 @@ main:has(input[value="2028"]:checked) .con-16 { visibility: hidden; }
 @keyframes crece { from { clip-path: inset(0 100% 0 0); } }
 
 /* Cuánto cobrar, en la portada */
-.tu-hora { grid-template-columns: 100%; gap: 1.1rem; width: 100%; max-width: 19rem; place-self: center; }
-.tu-hora strong { font: 400 2.6rem/1 var(--serif); justify-self: start; } .tu-hora small { font: 400 .82rem var(--mono); color: var(--tenue); }
-.tu-hora div { width: 100%; height: 6.5rem; display: flex; align-items: end; gap: 5px; }
-.tu-hora i { flex: 1; min-height: 5px; border-radius: 99px; background: var(--claro); transition: background .4s, height .5s var(--curva); }
-.tu-hora i:nth-child(5n + 1) { background: var(--senal); } .tu-hora i[style="height:0%"] { background: var(--tenue); opacity: .5; }
+.tu-precio > * { grid-area: 1 / 1; place-self: center; }
+.tu-precio svg { width: 11.5rem; rotate: -90deg; fill: none; stroke: var(--claro); stroke-width: 22; transition: rotate .8s var(--curva); }
+.tu-precio .p2 { stroke: #9ad4ae; } .tu-precio .p3 { stroke: var(--tenue); } .tu-precio .p4 { stroke: var(--senal); }
+.tu-precio strong { font: 400 2.6rem/1 var(--serif); } .lista .carta:hover .tu-precio svg { rotate: 0deg; }
 @media (min-width: 58rem) { #boletas .lista { grid-template-columns: repeat(3, 1fr); } }
 
 /* Renta, en la portada */

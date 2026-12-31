@@ -1,4 +1,4 @@
-// Estimación de la renta anual de una persona con boletas de honorarios y, si tiene, sueldo.
+// Estimación de la renta anual de una persona con boletas de honorarios y, si tiene, sueldo, plataformas, arriendos e inversiones.
 // Cada año tributario tiene sus valores aquí: para el próximo, agregar otro bloque.
 (function (raiz) {
   "use strict";
@@ -14,6 +14,7 @@
     2027: {
       retencion: .1525,       // previsionsocial.gob.cl/ley-honorarios/que-dice-la-ley
       uta: 873624,            // UTA de diciembre de 2026: sii.cl/valores_y_fechas/utm/utm2026.htm
+      utm: 72802,             // UTM de diciembre de 2026: igual
       uf: 41678.5,            // UF del 31-12-2026: sii.cl/valores_y_fechas/uf/uf2026.htm
       topeUf: 90,             // Tope imponible mensual: previred.com/indicadores-previsionales
       topeCesantiaUf: 135.2,  // Igual
@@ -28,6 +29,7 @@
   const AFP = { Uno: .1046, Modelo: .1058, PlanVital: .1116, Habitat: .1127, Capital: .1144, Cuprum: .1144, ProVida: .1145 };
 
   const GASTOS = .3, TOPE_GASTOS_UTA = 15, BASE_COTIZACION = .8, MINIMOS_PARA_COTIZAR = 4;
+  const UNICO_FONDOS = .1, EXENTO_INTERESES_UTM = 20;
 
   function impuesto(renta, uta) {
     const [, factor, rebaja] = TRAMOS.find(([hasta]) => renta <= hasta * uta);
@@ -35,8 +37,12 @@
   }
 
   // datos: { boletas, sueldo (bruto al mes), meses, cobertura: "total" | "parcial" | "no", afp (tasa) }
+  // Opcionales, montos del año: plataformas y ppm (si pagó su 15,25% cada mes), arriendos y contribuciones,
+  // intereses (reales), fondos (ganancia del art. 107) y ganancias (cripto, afuera y lo demás que va al impuesto anual).
   function calcular(datos, v = ANIOS[2027]) {
-    const { boletas, cobertura, afp } = datos;
+    const { cobertura, afp, plataformas = 0, ppm = true, arriendos = 0, contribuciones = 0, intereses = 0, fondos = 0, ganancias = 0 } = datos;
+    // Lo que pagan los usuarios por una plataforma es honorario: Resolución 128 de 2025 y Oficio 422 de 2026 del SII.
+    const boletas = datos.boletas + plataformas;
     const sueldo = datos.sueldo || 0;
     const meses = sueldo ? datos.meses : 0;
     const topeMes = v.topeUf * v.uf;
@@ -48,6 +54,8 @@
 
     // Cotizaciones de las boletas, en el orden de la ley (art. 92 G del DL 3.500).
     const retencion = Math.round(boletas * v.retencion);
+    const pagoMensual = retencion - Math.round(datos.boletas * v.retencion);
+    const impago = ppm ? 0 : pagoMensual; // Las cotizaciones se calculan igual, aunque ese pago no se haya hecho.
     const imponible = boletas * BASE_COTIZACION;
     const bajoMinimo = imponible < MINIMOS_PARA_COTIZAR * v.minimo;
     const cotiza = cobertura !== "no" && !bajoMinimo;
@@ -67,12 +75,19 @@
     // Impuesto anual. Con gastos presuntos, las cotizaciones de las boletas no se rebajan (art. 50).
     const gastos = Math.round(Math.min(boletas * GASTOS, TOPE_GASTOS_UTA * v.uta));
     const rentaSueldo = Math.round(tributableMes * meses);
-    const renta = boletas - gastos + rentaSueldo;
-    const impuestoAnual = Math.round(impuesto(renta, v.uta));
+    // Intereses exentos: hasta 20 UTM y solo si lo demás es sueldo (art. 57).
+    const interesesExentos = intereses > 0 && intereses <= EXENTO_INTERESES_UTM * v.utm && !(boletas || arriendos || fondos || ganancias);
+    // Los arriendos entran completos, sin rebajar gastos (art. 20 N° 1 b y 39 N° 3).
+    const renta = boletas - gastos + rentaSueldo + arriendos + (interesesExentos ? 0 : intereses) + ganancias;
+    const impuestoTabla = Math.round(impuesto(renta, v.uta));
+    // Las contribuciones bajan el impuesto, pero lo que sobra no se devuelve (art. 56 N° 5).
+    const creditoContribuciones = arriendos ? Math.min(contribuciones, impuestoTabla) : 0;
+    const impuestoFondos = Math.round(fondos * UNICO_FONDOS); // Impuesto único, aparte de la tabla (art. 107).
+    const impuestoAnual = impuestoTabla - creditoContribuciones + impuestoFondos;
 
     return {
-      retencion, impuestoSueldo, cotizaciones, totalCotizaciones, gastos, rentaSueldo, renta, impuestoAnual,
-      resultado: queda + impuestoSueldo - impuestoAnual, // Positivo: devolución. Negativo: pago.
+      retencion, pagoMensual, impago, impuestoTabla, creditoContribuciones, impuestoFondos, interesesExentos, impuestoSueldo, cotizaciones, totalCotizaciones, gastos, rentaSueldo, renta, impuestoAnual,
+      resultado: queda - impago + impuestoSueldo - impuestoAnual, // Positivo: devolución. Negativo: pago.
       cotiza, bajoMinimo: cobertura !== "no" && bajoMinimo,
       sobreTope: cotiza && imponible > cupo,
       afpIncompleta: cotiza && Math.round(reducida * afp) - cotizaciones.afp > 1,

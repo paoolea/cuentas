@@ -1,9 +1,37 @@
 /* Cuánto cobrar: lo que no está en estilo.css */
-.cobrar .centro { gap: 1.5rem; }
-/* Las cifras secundarias van en una línea */
-.cobrar .dato:not(.principal) { padding: .55rem 0; } .cobrar .dato:not(.principal) dd { grid-column: 2; }
-.cobrar .principal { padding-bottom: .9rem; }
-.chico .caja { font-size: clamp(1.6rem, 9cqi, 2.2rem); }
+.cobrar { --tiempo: #9ad4ae; }
+.cobrar .centro { gap: 1.7rem; align-self: start; }
+.cobrar [hidden] { display: none !important; }
+.cobrar h2 { font-size: 1.45rem; line-height: 1.1; }
+.bloque-datos { display: grid; gap: .9rem; }
+
+/* Gastos: nombre arriba, monto al medio, y si se paga al mes */
+#gastos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.4rem; }
+.gasto { container-type: inline-size; }
+.gasto .nombre { display: flex; align-items: center; }
+.gasto .nombre input { flex: 1; width: 100%; border: 0; border-radius: .3rem; padding: .2rem 0; background: none; font: 400 .85rem var(--mono); color: var(--suave); }
+.gasto .nombre input::placeholder { color: var(--suave); opacity: .7; }
+.gasto .caja { font-size: clamp(1.35rem, 13cqi, 1.8rem); }
+.quitar { flex: none; width: 2rem; min-height: 2rem; margin-right: -.45rem; padding: 0; background: none; color: var(--suave); display: grid; place-items: center; }
+.quitar .i { width: 1rem; height: 1rem; } .quitar:hover { background: var(--gris2); color: var(--tinta); }
+.pago { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .45rem; font-size: .76rem; color: var(--suave); white-space: nowrap; }
+.mes { min-height: 1.75rem; padding: 0 .65rem; font: 400 .76rem var(--mono); background: var(--gris); color: var(--suave); border: 1px solid #10191633; }
+.mes[aria-pressed="true"] { background: var(--tinta); color: var(--claro); }
+.mes { flex: none; } .pago small { font-size: inherit; }
+.mas { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mas button { min-height: 2.4rem; padding: 0 .9rem; font-weight: 400; font-size: .8rem; }
+.mas button:hover { background: var(--tinta); color: var(--claro); } .mas button:disabled { opacity: .4; pointer-events: none; }
+
+.tiempo-datos { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: end; }
+.tiempo-datos label { font-size: .82rem; color: var(--suave); }
+.chico .caja { font-size: clamp(1.6rem, 9cqi, 2.1rem); }
+.cuantas { display: flex; align-items: center; }
+.cuantas button { width: 2.75rem; padding: 0; font-size: 1.1rem; } .cuantas button:hover { background: var(--tinta); color: var(--claro); }
+.cuantas input { width: 3.3rem; min-height: 2.75rem; border: 0; padding: 0; background: none; color: var(--tinta); text-align: center; font: 400 1.9rem/1 var(--serif); }
+.ayuda summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; color: var(--suave); text-decoration: underline; text-underline-offset: .2em; }
+.ayuda summary::-webkit-details-marker { display: none; }
+.ayuda summary .i { width: 1rem; height: 1rem; transition: rotate .3s var(--curva); } .ayuda[open] summary .i { rotate: 180deg; }
+.ayuda .bloque-datos { padding-top: 1rem; gap: 1.1rem; }
 
 .barras { display: grid; gap: 1.1rem; }
 .barra { display: grid; grid-template-columns: 1fr auto; align-items: end; font-size: .82rem; color: var(--suave); }
@@ -17,26 +45,24 @@
 .barra input:active::-webkit-slider-thumb { background: var(--senal); scale: 1.15; }
 .barra input:active::-moz-range-thumb { background: var(--senal); scale: 1.15; }
 
-.titular { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; align-content: center; gap: .4rem; min-height: 2.75rem; }
-.cuantas { display: flex; align-items: center; gap: .15rem; font-size: .82rem; color: var(--tenue); }
-.cuantas button { width: 2.75rem; padding: 0; font-size: 1.1rem; background: var(--linea); color: var(--claro); }
-.cuantas button:hover { background: var(--claro); color: var(--tinta); }
-.cuantas input { width: 3rem; min-height: 2.75rem; border: 0; padding: 0; background: none; color: var(--claro); text-align: center; font: 400 1.7rem/1 var(--serif); }
-.cuantas label { margin-left: .2rem; }
 
-.anio { grid-column: 1 / -1; }
-#anio { display: grid; grid-template-columns: repeat(52, 1fr); gap: clamp(1px, .35cqi, 5px); height: clamp(6rem, 13vh, 9rem); }
-#anio i { border-radius: 99px; background: linear-gradient(var(--claro), var(--claro)) no-repeat bottom / 100% calc(var(--cobra) * 100%) var(--senal); transition: background-size .5s var(--curva), scale .5s var(--curva), opacity .4s; transform-origin: bottom; }
-#anio .libre { scale: 1 .06; opacity: .45; background: var(--tenue); }
-.tarjeta .horas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .9rem 1.5rem; }
-.horas div { display: flex; flex-direction: column-reverse; }
-.horas dt { color: var(--tenue); font-size: .82rem; }
-.horas dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .5rem; border-radius: 50%; background: var(--color); }
-.horas dd { font: 400 1.7rem/1.2 var(--serif); }
-#ojo { min-height: 1.45em; }
+.cobrar .resultados { align-self: start; grid-template-columns: 1fr; }
+.precio .principal { padding-bottom: 1.1rem; }
+.precio .principal [data-valor] { font-size: clamp(2rem, 175cqi / var(--cifras, 9), 5.6rem); }
+.precio .dato:not(.principal) { padding: .6rem 0; } .precio .dato:not(.principal) dd { grid-column: 2; }
+.composicion { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1rem clamp(1.2rem, 5cqi, 3rem); align-items: center; }
+.rueda { position: relative; aspect-ratio: 1; }
+#anillo { width: 100%; display: block; rotate: -90deg; fill: none; stroke-width: 26; }
+#anillo .vacio { stroke: var(--linea); }
+#anillo .gasto { stroke: var(--claro); } #anillo .tiempo { stroke: var(--tiempo); } #anillo .extra { stroke: var(--tenue); } #anillo .impuesto { stroke: var(--senal); }
+.rueda p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: .82rem; color: var(--tenue); }
+.rueda b { font: 400 1.5rem/1.2 var(--serif); color: var(--claro); }
+.partes div { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--linea); }
+.partes div:first-child { border: 0; }
+.partes dt { font-size: .82rem; color: var(--tenue); }
+.partes dt::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .6rem; border-radius: 50%; background: var(--color); }
+.partes dd { font-size: 1.1rem; white-space: nowrap; }
 
-@media (prefers-reduced-motion: no-preference) {
-  #anio i { animation: sube .7s var(--curva) backwards; animation-delay: calc(.35s + var(--s) * 11ms); }
-}
-@keyframes sube { from { scale: 1 0; } }
-@media (min-width: 58rem) { .cuantas button { width: 2.4rem; min-height: 2.4rem; } .cuantas input { width: 2.7rem; } }
+@media (max-width: 40rem) { .composicion { grid-template-columns: 1fr; } .rueda { width: min(100%, 15rem); justify-self: center; } .gasto .nombre input { font-size: 1rem; letter-spacing: -.03em; } }
+/* Los resultados acompañan mientras se llenan los gastos */
+@media (min-width: 58rem) { .cobrar .resultados { position: sticky; top: 1rem; } }

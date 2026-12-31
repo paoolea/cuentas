@@ -39,6 +39,43 @@ test("tope anual 2026 del SII", () => {
   assert.equal(Math.round(v26.topeUf * 12 * v26.uf), 41857379);
 });
 
+test("ganancias: ejemplo de criptoactivos de la guía del SII", () => {
+  assert.equal(Math.round(R.impuesto(30000000 + 4942434, 834504)), 1343358);
+});
+
+test("otros ingresos", () => {
+  const n = (d) => R.calcular({ boletas: 0, afp: R.AFP.Uno, cobertura: "total", ...d });
+  // Plataformas: igual que boletas si se pagó cada mes; si no, se resta justo lo impago.
+  const boletas = n({ boletas: 12000000 });
+  const pagado = n({ boletas: 4000000, plataformas: 8000000 });
+  const impago = n({ boletas: 4000000, plataformas: 8000000, ppm: false });
+  assert.equal(pagado.resultado, boletas.resultado);
+  assert.deepEqual(impago.cotizaciones, boletas.cotizaciones);
+  assert.equal(impago.impago, 1220000);
+  assert.equal(impago.resultado, boletas.resultado - 1220000);
+  // Arriendos: completos, sin gastos, y las contribuciones no se devuelven.
+  const tabla = Math.round(20000000 * .04 - .54 * 873624);
+  assert.equal(n({ arriendos: 20000000 }).resultado, -tabla);
+  assert.equal(n({ arriendos: 20000000, contribuciones: 100000 }).resultado, 100000 - tabla);
+  assert.equal(n({ arriendos: 20000000, contribuciones: 9000000 }).resultado, 0);
+  // Intereses: exentos hasta 20 UTM solo si lo demás es sueldo.
+  const sueldo = { sueldo: 2500000, meses: 12 };
+  assert.equal(n({ ...sueldo, intereses: 1456040 }).impuestoAnual, n(sueldo).impuestoAnual);
+  assert.ok(n({ ...sueldo, intereses: 1456041 }).impuestoAnual > n(sueldo).impuestoAnual);
+  assert.equal(n({ boletas: 20000000, intereses: 1000000 }).renta, 15000000);
+  // Fondos del artículo 107: 10% aparte, sin mover la tabla ni las cotizaciones.
+  const fondos = n({ boletas: 20000000, fondos: 3000000 });
+  assert.equal(fondos.resultado, n({ boletas: 20000000 }).resultado - 300000);
+  assert.equal(fondos.renta, 14000000);
+  // Todo cuadra con cualquier mezcla.
+  for (let i = 0; i < 3000; i++) {
+    const m = (k) => (i * k * 7919) % 30000000 * (i % k ? 1 : 0);
+    const r = n({ boletas: m(2), plataformas: m(3), ppm: i % 2 === 0, arriendos: m(5), contribuciones: m(7) / 10, intereses: m(11), fondos: m(13), ganancias: m(17), sueldo: m(4) / 10, meses: 5 });
+    assert.ok(Math.abs(r.retencion - r.impago + r.impuestoSueldo - r.totalCotizaciones - r.impuestoAnual - r.resultado) < 1);
+    assert.ok(r.impuestoAnual >= 0 && r.totalCotizaciones <= r.retencion);
+  }
+});
+
 test("casos de 2027", () => {
   const n = (d) => R.calcular({ afp: R.AFP.Uno, cobertura: "total", ...d });
   assert.equal(R.minimoBoletas(v27), 2767765);

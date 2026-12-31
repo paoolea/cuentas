@@ -6,8 +6,8 @@ Herramientas de contabilidad: calculadoras web para boletas de honorarios y fact
 
 - `index.html`: herramientas por sección: Boletas, Facturas, Renta y Palabras.
 - `boleta-de-honorarios.html` y `factura-con-iva.html`: una página por herramienta.
-- `cuanto-cobrar.html`: valor por hora y por proyecto. El cálculo está en `cobrar.js`, los controles en `cobrar-pagina.js` y su diseño en `cobrar.css`.
-- `simulador-de-renta.html`: estima si te devuelven o pagas en la Operación Renta 2027, con boletas y sueldo. `renta.js` tiene los valores del año y el cálculo; `renta-pagina.js`, el formulario y el dibujo; `renta.css`, su diseño.
+- `cuanto-cobrar.html`: precio de un proyecto según sus gastos y tu tiempo, con boleta o factura. El cálculo está en `cobrar.js`, los controles en `cobrar-pagina.js` y su diseño en `cobrar.css`.
+- `simulador-de-renta.html`: estima si te devuelven o pagas en la Operación Renta 2027, con boletas, sueldo, plataformas digitales, arriendos e inversiones. `renta.js` tiene los valores del año y el cálculo; `renta-pagina.js`, el formulario y el dibujo; `renta.css`, su diseño.
 - `emitir-boleta-sii.html`, `hacer-factura-sii.html`, `hacer-factura-de-compra-sii.html` y `hacer-factura-exterior-sii.html`: los tutoriales, un paso por pantalla. Las pantallas del SII son ilustraciones con datos de ejemplo.
 - `tutorial.css` y `tutorial.js`: diseño y animación comunes de los tutoriales.
 - `diccionario.html`, `diccionario.css` y `diccionario.js`: las palabras de las calculadoras y los tutoriales, cada una con un dibujo. Definiciones según el diccionario del SII.
@@ -31,6 +31,10 @@ Los valores del simulador están al comienzo de `renta.js`, cada uno con su fuen
 
 - Los tramos salen del artículo 52 de la Ley de la Renta por la UTA de diciembre de 2026. Compararlos con la tabla del SII cuando la publique.
 - Las cotizaciones de las boletas no se rebajan de la renta al usar gastos presuntos: lo dice el artículo 50 y así lo calcula la guía del SII. Un documento de la Subsecretaría de Previsión Social de diciembre de 2025 sí las rebaja; aquí manda la ley.
+- Lo que pagan los usuarios por plataformas como Patreon se trata como honorarios: [Resolución 128 de 2025](https://www.sii.cl/normativa_legislacion/resoluciones/2025/reso128.pdf) y Oficio 422 de 2026 del SII. Si no se pagó el 15,25% mensual, se resta del resultado, sin multas ni intereses.
+- Los arriendos entran completos (art. 20 N° 1 b) y las contribuciones son crédito sin devolución (art. 56 N° 5).
+- Los intereses están exentos hasta 20 UTM solo si lo demás es sueldo (art. 57).
+- Fondos y acciones del artículo 107 pagan 10% único por las ventas de 2026. Desde 2027 dejan de ser renta (Ley 21.850): quitarlos al agregar ese año.
 - Sobre el tope anual, con cobertura total, la AFP se limita a su tasa legal. La norma no es clara en ese caso.
 
 Las pruebas repiten los ejemplos de la [Guía Práctica de Renta 2026](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf) del SII.

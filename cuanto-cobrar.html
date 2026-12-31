@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cuánto cobrar por tu trabajo</title>
-  <meta name="description" content="Calcula cuánto cobrar por hora o por proyecto con boleta de honorarios en Chile, con la retención incluida.">
+  <title>Cuánto cobrar por un proyecto</title>
+  <meta name="description" content="Suma los gastos de tu proyecto y tu tiempo, y calcula cuánto cobrar en Chile con boleta o factura.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
   <meta property="og:site_name" content="Herramientas de contabilidad">
-  <meta property="og:title" content="Cuánto cobrar por tu trabajo">
-  <meta property="og:description" content="Calcula cuánto cobrar por hora o por proyecto con boleta de honorarios en Chile, con la retención incluida.">
+  <meta property="og:title" content="Cuánto cobrar por un proyecto">
+  <meta property="og:description" content="Suma los gastos de tu proyecto y tu tiempo, y calcula cuánto cobrar en Chile con boleta o factura.">
   <meta property="og:url" content="https://paoolea.github.io/cuentas/cuanto-cobrar.html">
   <meta property="og:image" content="https://paoolea.github.io/cuentas/imagen/compartir.png">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
       <details name="menu" class="aqui">
         <summary>Boletas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="submenu">
-          <a href="cuanto-cobrar.html" aria-current="page">Cuánto cobrar<small>Tu hora y tu proyecto</small></a>
+          <a href="cuanto-cobrar.html" aria-current="page">Cuánto cobrar<small>El precio de un proyecto</small></a>
           <a href="boleta-de-honorarios.html">Calcular una boleta<small>Líquido y bruto</small></a>
           <a href="emitir-boleta-sii.html">Hacer una boleta<small>Tutorial</small></a>
         </div>
@@ -46,7 +46,7 @@
       <details name="menu">
         <summary>Renta<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="submenu">
-          <a href="simulador-de-renta.html">Simular mi renta<small>Devolución o pago, con boletas</small></a>
+          <a href="simulador-de-renta.html">Simular mi renta<small>Devolución o pago</small></a>
         </div>
       </details>
       <a class="al-dicc" href="diccionario.html" aria-label="Diccionario"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12"/></svg><span>Diccionario</span></a>
@@ -55,75 +55,74 @@
       <div class="entrada">
         <h1 class="entra">Cuánto cobrar</h1>
         <div class="centro">
-          <div class="monto entra" style="--n:1">
-            <label for="ganar">Quiero ganar al mes, líquido</label>
-            <div class="caja"><span aria-hidden="true">$</span><input id="ganar" inputmode="numeric" autocomplete="off" placeholder="0" autofocus></div>
-          </div>
-          <div class="monto chico entra" style="--n:2">
-            <label for="gastos">Gastos de mi trabajo al mes</label>
-            <div class="caja"><span aria-hidden="true">$</span><input id="gastos" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-          </div>
+          <section class="bloque-datos entra" style="--n:1" aria-labelledby="t-gastos">
+            <h2 id="t-gastos">Gastos del proyecto</h2>
+            <div id="gastos"></div>
+            <template id="gasto"><div class="gasto">
+              <div class="nombre"><input type="text" maxlength="24" autocomplete="off" aria-label="Nombre del gasto" placeholder="¿Qué es?"><button type="button" class="quitar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+              <div class="caja"><span aria-hidden="true">$</span><input inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              <div class="pago"><button type="button" class="mes">al mes</button><small></small></div>
+            </div></template>
+            <div class="mas">
+              <button type="button" data-agrega="Materiales">+ Materiales</button>
+              <button type="button" data-agrega="Programas" data-mes>+ Programas</button>
+              <button type="button" data-agrega="Equipos">+ Equipos</button>
+              <button type="button" data-agrega="Ayudante">+ Ayudante</button>
+              <button type="button" data-agrega="" data-otro>+ Otro</button>
+            </div>
+          </section>
+          <section class="bloque-datos entra" style="--n:2" aria-labelledby="t-tiempo">
+            <h2 id="t-tiempo">Tu tiempo</h2>
+            <div class="tiempo-datos">
+              <div><label for="horas">Horas</label><div class="cuantas"><button type="button" data-suma="-5" aria-label="Menos horas">−</button><input id="horas" inputmode="numeric" autocomplete="off" value="20"><button type="button" data-suma="5" aria-label="Más horas">+</button></div></div>
+              <div class="monto chico"><label for="valor">Tu hora, líquida</label><div class="caja"><span aria-hidden="true">$</span><input id="valor" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
+            </div>
+            <details class="ayuda">
+              <summary>¿Cuánto vale tu hora?<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="bloque-datos">
+                <div class="monto chico"><label for="ganar">Quiero ganar al mes, líquido</label><div class="caja"><span aria-hidden="true">$</span><input id="ganar" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
+                <div class="barra"><label for="semana">Horas que trabajo a la semana</label><output id="v-semana" for="semana">40</output><input type="range" id="semana" min="5" max="60" step="1" value="40" autocomplete="off"></div>
+                <div class="barra"><label for="cobrables">Parte que puedo cobrar</label><output id="v-cobrables" for="cobrables">60%</output><input type="range" id="cobrables" min="20" max="100" step="5" value="60" autocomplete="off"></div>
+                <div class="barra"><label for="libres">Semanas libres al año</label><output id="v-libres" for="libres">5</output><input type="range" id="libres" min="0" max="12" step="1" value="5" autocomplete="off"></div>
+              </div>
+            </details>
+          </section>
           <div class="barras entra" style="--n:3">
-            <div class="barra"><label for="horas">Horas que trabajo a la semana</label><output id="v-horas" for="horas">40</output><input type="range" id="horas" min="5" max="60" step="1" value="40" autocomplete="off"></div>
-            <div class="barra"><label for="cobrables">Parte que puedo cobrar</label><output id="v-cobrables" for="cobrables">60%</output><input type="range" id="cobrables" min="20" max="100" step="5" value="60" autocomplete="off"></div>
-            <div class="barra"><label for="libres">Semanas libres al año</label><output id="v-libres" for="libres">5</output><input type="range" id="libres" min="0" max="12" step="1" value="5" autocomplete="off"></div>
+            <div class="barra"><label for="margen">Por si acaso</label><output id="v-margen" for="margen">10%</output><input type="range" id="margen" min="0" max="50" step="5" value="10" autocomplete="off"></div>
           </div>
           <fieldset class="entra" style="--n:4">
-            <legend>Porcentaje de retención</legend>
-            <label class="tasa"><input type="radio" name="tasa" value="2027" autocomplete="off" checked><span>16% (2027)</span></label>
-            <label class="tasa"><input type="radio" name="tasa" value="2028" autocomplete="off"><span>17% (2028 en adelante)</span></label>
+            <legend>Cómo lo cobras</legend>
+            <label class="tasa"><input type="radio" name="tasa" value="2027" autocomplete="off" checked><span>Boleta 2027</span></label>
+            <label class="tasa"><input type="radio" name="tasa" value="2028" autocomplete="off"><span>Boleta 2028</span></label>
+            <label class="tasa"><input type="radio" name="tasa" value="factura" autocomplete="off"><span>Factura</span></label>
           </fieldset>
         </div>
-        <p class="pie entra" style="--n:5">No incluye el impuesto anual ni las cotizaciones que la retención no alcance a cubrir. El 60% y las 5 semanas son un punto de partida: ajústalos. Todo se calcula en tu navegador y no se guarda ni se envía. Es una herramienta de apoyo: confirma en el <a href="https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html">SII</a>. <a href="terminos.html">Términos y condiciones</a>.</p>
+        <p class="pie entra" style="--n:5">De lo que pagas al mes se cobra solo la parte del proyecto, contando 160 horas de trabajo al mes. No incluye el impuesto anual ni las cotizaciones que falten. Todo se calcula en tu navegador y no se guarda ni se envía. Es una herramienta de apoyo: confirma en el <a href="https://www.sii.cl">SII</a>. <a href="terminos.html">Términos y condiciones</a>.</p>
       </div>
       <div class="carta resultados entra" style="--n:1">
-        <section class="tarjeta entra" style="--n:3">
-          <div class="titular"><h2>Por hora</h2></div>
+        <section class="tarjeta precio entra" style="--n:3">
           <dl>
             <div class="dato principal">
-              <dt id="hora-bruto">Haz la boleta por</dt>
-              <dd data-valor="hora.bruto">$ 0</dd>
-              <dd class="accion"><button type="button" data-copiar="hora.bruto" aria-describedby="hora-bruto">Copiar</button></dd>
+              <dt id="t-precio">Haz la boleta por</dt>
+              <dd data-valor="precio">$ 0</dd>
+              <dd class="accion"><button type="button" id="copiar" aria-describedby="t-precio">Copiar</button></dd>
             </div>
-            <div class="reparto crece" aria-hidden="true"><span><b class="con-16">16% retención</b><b class="con-17">17% retención</b></span><span><b class="con-16">84% para ti</b><b class="con-17">83% para ti</b></span></div>
-            <div class="dato">
-              <dt id="hora-retencion">Retención</dt>
-              <dd data-valor="hora.retencion">$ 0</dd>
-            </div>
-            <div class="dato">
-              <dt id="hora-liquido">Recibes</dt>
-              <dd data-valor="hora.liquido">$ 0</dd>
-            </div>
+            <div class="dato"><dt class="t-impuesto">Retención 16%</dt><dd data-valor="impuesto">$ 0</dd></div>
+            <div class="dato"><dt id="t-final">Recibes</dt><dd data-valor="final">$ 0</dd></div>
           </dl>
+          <p class="tenue" id="sin-iva" hidden>Si te dieron factura por un gasto, anótalo sin IVA.</p>
         </section>
         <section class="tarjeta entra" style="--n:4">
-          <div class="titular"><h2>Por proyecto</h2><div class="cuantas"><button type="button" data-suma="-5" aria-label="Menos horas">−</button><input id="proyecto" inputmode="numeric" autocomplete="off" value="20"><button type="button" data-suma="5" aria-label="Más horas">+</button><label for="proyecto" aria-label="Horas del proyecto">h</label></div></div>
-          <dl>
-            <div class="dato principal">
-              <dt id="proyecto-bruto">Haz la boleta por</dt>
-              <dd data-valor="proyecto.bruto">$ 0</dd>
-              <dd class="accion"><button type="button" data-copiar="proyecto.bruto" aria-describedby="proyecto-bruto">Copiar</button></dd>
-            </div>
-            <div class="reparto crece" aria-hidden="true"><span><b class="con-16">16% retención</b><b class="con-17">17% retención</b></span><span><b class="con-16">84% para ti</b><b class="con-17">83% para ti</b></span></div>
-            <div class="dato">
-              <dt id="proyecto-retencion">Retención</dt>
-              <dd data-valor="proyecto.retencion">$ 0</dd>
-            </div>
-            <div class="dato">
-              <dt id="proyecto-liquido">Recibes</dt>
-              <dd data-valor="proyecto.liquido">$ 0</dd>
-            </div>
-          </dl>
-        </section>
-        <section class="tarjeta anio entra" style="--n:5">
-          <h2>Tu año</h2>
-          <div id="anio" aria-hidden="true"></div>
-          <dl class="horas">
-            <div style="--color:var(--claro)"><dt>Las cobras</dt><dd id="h-cobrables"></dd></div>
-            <div style="--color:var(--senal)"><dt>Buscar clientes, papeleo</dt><dd id="h-sin"></dd></div>
-            <div style="--color:var(--tenue)"><dt>Vacaciones y feriados</dt><dd id="h-libres"></dd></div>
-          </dl>
-          <p class="tenue" id="ojo"></p>
+          <h2>De qué está hecho</h2>
+          <div class="composicion">
+            <div class="rueda"><svg id="anillo" viewBox="-100 -100 200 200" aria-hidden="true"></svg><p>Te queda<b id="queda">$ 0</b></p></div>
+            <dl class="partes">
+              <div style="--color:var(--claro)"><dt>Gastos</dt><dd data-valor="gasto">$ 0</dd></div>
+              <div style="--color:var(--tiempo)"><dt>Tu tiempo</dt><dd data-valor="tiempo">$ 0</dd></div>
+              <div style="--color:var(--tenue)"><dt>Por si acaso</dt><dd data-valor="extra">$ 0</dd></div>
+              <div style="--color:var(--senal)"><dt class="t-impuesto">Retención 16%</dt><dd data-valor="impuesto">$ 0</dd></div>
+            </dl>
+          </div>
         </section>
       </div>
     </div>

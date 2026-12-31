@@ -1,35 +1,36 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { calcular } = require("../cobrar.js");
+const { proyecto, valorHora } = require("../cobrar.js");
 
-const base = { ganar: 1000000, gastos: 100000, horas: 40, cobrables: 60, libres: 5, proyecto: 20, tasa: 1600 };
+const base = {
+  gastos: [{ monto: 80000 }, { monto: 20000 }, { monto: 40000, alMes: true }],
+  horas: 20, valorHora: 10000, margen: 10, cobro: 1600,
+};
 
-test("ejemplo a mano", () => {
-  // 13.200.000 al año / (40 × 47 × 60% = 1.128 horas) = 11.702,1 → 11.703 líquido; / 0,84 = 13.932 bruto.
-  const r = calcular(base);
-  assert.equal(r.horasCobrables, 1128);
-  assert.equal(r.horasSinCobrar, 752);
-  assert.deepEqual(r.hora, { bruto: 13932, retencion: 2229, liquido: 11703 });
-  assert.deepEqual(r.proyecto, { bruto: 278640, retencion: 44582, liquido: 234058 });
-  // Sin descontar nada: 13.200.000 / 2.080 = 6.346,2 → 6.347; / 0,84 = 7.556.
-  assert.equal(r.ingenua.bruto, 7556);
+test("boleta, ejemplo a mano", () => {
+  // Luz: 40.000 × 20/160 = 5.000. Gastos 105.000 + tiempo 200.000 = 305.000; + 10% = 335.500; / 0,84 = 399.405.
+  assert.deepEqual(proyecto(base), {
+    costos: [80000, 20000, 5000], gasto: 105000, tiempo: 200000, extra: 30500,
+    precio: 399405, impuesto: 63905, final: 335500, paga: 399405,
+  });
 });
 
-test("vendiendo las horas cobrables siempre se llega a la meta", () => {
-  for (const tasa of [1600, 1700])
-    for (const ganar of [1, 350001, 1000000, 999999999])
-      for (let horas = 5; horas <= 60; horas += 5)
-        for (let cobrables = 20; cobrables <= 100; cobrables += 5)
-          for (let libres = 0; libres <= 12; libres++) {
-            const r = calcular({ ...base, tasa, ganar, horas, cobrables, libres });
-            const reales = (horas * (52 - libres) * cobrables) / 100;
-            assert.ok(r.hora.liquido * reales >= (ganar + base.gastos) * 12);
-            assert.ok((r.hora.liquido - 1) * reales < (ganar + base.gastos) * 12);
-          }
+test("factura: el neto cubre todo y el IVA va aparte", () => {
+  const r = proyecto({ ...base, cobro: "factura" });
+  assert.deepEqual([r.precio, r.impuesto, r.final, r.paga], [335500, 63745, 399245, 399245]);
 });
 
-test("sin monto todo queda en cero", () => {
-  const r = calcular({ ...base, ganar: 0, gastos: 0 });
-  assert.equal(r.hora.bruto, 0);
-  assert.equal(r.proyecto.bruto, 0);
+test("las partes suman lo que paga el cliente", () => {
+  for (const cobro of [1600, 1700, "factura"])
+    for (const monto of [0, 1, 33333, 99999999])
+      for (const horas of [0, 1, 37, 999])
+        for (const margen of [0, 5, 50]) {
+          const r = proyecto({ gastos: Array(12).fill({ monto, alMes: true }), horas, valorHora: monto, margen, cobro });
+          assert.equal(r.gasto + r.tiempo + r.extra + r.impuesto, r.paga);
+        }
+});
+
+test("valor de la hora", () => {
+  // 12.000.000 al año / (40 × 47 × 60% = 1.128 horas) = 10.638,3
+  assert.equal(valorHora({ ganar: 1000000, horas: 40, cobrables: 60, libres: 5 }), 10639);
 });
