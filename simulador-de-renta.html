@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de renta</title>
+  <meta name="description" content="Estima si te devuelven o te toca pagar en la Operación Renta 2027 de Chile, con boletas de honorarios y sueldo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Herramientas de contabilidad">
+  <meta property="og:title" content="Simulador de renta">
+  <meta property="og:description" content="Estima si te devuelven o te toca pagar en la Operación Renta 2027 de Chile, con boletas de honorarios y sueldo.">
+  <meta property="og:url" content="https://paoolea.github.io/cuentas/simulador-de-renta.html">
+  <meta property="og:image" content="https://paoolea.github.io/cuentas/imagen/compartir.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herramientas de contabilidad: boletas y facturas en Chile">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gilda+Display&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="renta.css">
+</head>
+<body>
+  <main>
+    <nav class="menu-sitio" aria-label="Herramientas">
+      <a href="index.html">Inicio</a>
+      <details name="menu">
+        <summary>Boletas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="cuanto-cobrar.html">Cuánto cobrar<small>Tu hora y tu proyecto</small></a>
+          <a href="boleta-de-honorarios.html">Calcular una boleta<small>Líquido y bruto</small></a>
+          <a href="emitir-boleta-sii.html">Hacer una boleta<small>Tutorial</small></a>
+        </div>
+      </details>
+      <details name="menu">
+        <summary>Facturas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="factura-con-iva.html">Calcular el IVA<small>Neto, IVA y total</small></a>
+          <a href="hacer-factura-sii.html">Hacer una factura<small>Tutorial, con IVA o exenta</small></a>
+          <a href="hacer-factura-de-compra-sii.html">Factura de compra<small>Tutorial, compras afuera</small></a>
+          <a href="hacer-factura-exterior-sii.html">Servicios al exterior<small>Tutorial, clientes de afuera</small></a>
+        </div>
+      </details>
+      <details name="menu" class="aqui">
+        <summary>Renta<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="simulador-de-renta.html" aria-current="page">Simular mi renta<small>Devolución o pago, con boletas</small></a>
+        </div>
+      </details>
+      <a class="al-dicc" href="diccionario.html" aria-label="Diccionario"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12"/></svg><span>Diccionario</span></a>
+    </nav>
+    <div class="calculadora renta">
+      <div class="entrada">
+        <h1 class="entra">Simulador de renta</h1>
+        <div class="centro">
+          <div class="monto entra" style="--n:1">
+            <label for="boletas">Total bruto de tus boletas de 2026</label>
+            <div class="caja"><span aria-hidden="true">$</span><input id="boletas" inputmode="numeric" autocomplete="off" placeholder="0" autofocus></div>
+          </div>
+          <fieldset class="entra" style="--n:2">
+            <legend>¿También tuviste sueldo?</legend>
+            <label class="tasa"><input type="radio" name="sueldo" value="no" autocomplete="off" checked><span>No</span></label>
+            <label class="tasa"><input type="radio" name="sueldo" value="si" autocomplete="off"><span>Sí</span></label>
+          </fieldset>
+          <div class="con-sueldo" hidden>
+            <div class="monto chico">
+              <label for="sueldo">Sueldo bruto al mes</label>
+              <div class="caja"><span aria-hidden="true">$</span><input id="sueldo" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+            </div>
+            <div class="elige"><label for="meses">Meses</label><select id="meses" autocomplete="off"></select></div>
+          </div>
+          <fieldset class="entra" style="--n:3" aria-describedby="que-es">
+            <legend>Tus cotizaciones</legend>
+            <label class="tasa"><input type="radio" name="cobertura" value="total" autocomplete="off" checked><span>Total</span></label>
+            <label class="tasa"><input type="radio" name="cobertura" value="parcial" autocomplete="off"><span>Parcial</span></label>
+            <label class="tasa"><input type="radio" name="cobertura" value="no" autocomplete="off"><span>No me toca</span></label>
+            <p id="que-es"></p>
+          </fieldset>
+          <div class="elige entra" style="--n:4"><label for="afp">AFP</label><select id="afp" autocomplete="off"></select></div>
+        </div>
+        <p class="pie entra" style="--n:5">Es una estimación, no el resultado oficial: ese lo calcula el <a href="https://www.sii.cl">SII</a> en abril de 2027. Todo se calcula en tu navegador y no se guarda ni se envía. <a href="terminos.html">Términos y condiciones</a>.</p>
+      </div>
+      <div class="carta resultados entra" style="--n:1">
+        <section class="tarjeta">
+          <div class="cabeza"><h2 id="titulo" aria-live="polite">¿Te devuelven o pagas?</h2><p class="sello">Estimación · Renta 2027</p></div>
+          <p id="resultado">$ 0</p>
+          <div id="comparar" hidden></div>
+        </section>
+        <section class="tarjeta">
+          <h2>A dónde va tu retención</h2>
+          <div id="flujo" aria-hidden="true"></div>
+          <p class="tenue" id="aviso-caso" aria-live="polite"></p>
+        </section>
+        <details class="tarjeta">
+          <summary><h2>El detalle</h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <dl id="detalle"></dl>
+        </details>
+        <details class="tarjeta">
+          <summary><h2>Qué no incluye</h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul>
+            <li>Inversiones, arriendos, retiros de empresas y pensiones</li>
+            <li>Rebajas por hijos en el colegio, crédito hipotecario, APV o donaciones</li>
+            <li>Gastos efectivos: usa el 30% de gastos presuntos</li>
+            <li>Reajuste por inflación de cada boleta y sueldo</li>
+            <li>Deudas, cotizaciones atrasadas y pagos provisionales tuyos</li>
+            <li>El adicional por accidentes, de 0% a 3,4% según tu actividad</li>
+          </ul>
+          <p class="tenue">Valores a diciembre de 2026: <a href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm">UTA del SII</a>, <a href="https://www.previred.com/indicadores-previsionales/">Previred</a> y <a href="https://previsionsocial.gob.cl/ley-honorarios/que-dice-la-ley/">Previsión Social</a>. Los tramos son provisorios: salen de la ley y esa UTA, porque el SII aún no publica la tabla de 2027.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+  <script src="calculos.js"></script>
+  <script src="renta.js"></script>
+  <script src="renta-pagina.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>

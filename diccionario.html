@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diccionario simple</title>
+  <meta name="description" content="Bruto, líquido, neto, giro y otras palabras de boletas y facturas en Chile, cada una en una frase y con un dibujo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Herramientas de contabilidad">
+  <meta property="og:title" content="Diccionario simple">
+  <meta property="og:description" content="Bruto, líquido, neto, giro y otras palabras de boletas y facturas en Chile, cada una en una frase y con un dibujo.">
+  <meta property="og:url" content="https://paoolea.github.io/cuentas/diccionario.html">
+  <meta property="og:image" content="https://paoolea.github.io/cuentas/imagen/compartir.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herramientas de contabilidad: boletas y facturas en Chile">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gilda+Display&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="diccionario.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4.500 4-6.500 8-6.500s7.500 2 8 6.500"/></symbol><symbol id="empresa" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol><symbol id="tienda" viewBox="0 0 24 24"><path d="M4 9l1.500-5h13L20 9M4 9c0 3 5 3 5 0 0 3 6 3 6 0 0 3 5 3 5 0M5.500 11.500V20h13v-8.500"/></symbol><symbol id="factura" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="boleta" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol><symbol id="inicio" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.500 4L17 13H5"/></symbol><symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="der" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol><pattern id="lleno-senal" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.500" fill="#ff6a3d"/></pattern><pattern id="lleno-claro" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.500" fill="#eef2ec"/></pattern><pattern id="lleno-apagado" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.500" fill="#33433d"/></pattern><pattern id="vacio" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.100" fill="none" stroke="#5a6b63" stroke-width=".7"/></pattern></svg>
+  <main>
+    <nav class="menu-sitio" aria-label="Herramientas">
+      <a href="index.html">Inicio</a>
+      <details name="menu">
+        <summary>Boletas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="cuanto-cobrar.html">Cuánto cobrar<small>Tu hora y tu proyecto</small></a>
+          <a href="boleta-de-honorarios.html">Calcular una boleta<small>Líquido y bruto</small></a>
+          <a href="emitir-boleta-sii.html">Hacer una boleta<small>Tutorial</small></a>
+        </div>
+      </details>
+      <details name="menu">
+        <summary>Facturas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="factura-con-iva.html">Calcular el IVA<small>Neto, IVA y total</small></a>
+          <a href="hacer-factura-sii.html">Hacer una factura<small>Tutorial, con IVA o exenta</small></a>
+          <a href="hacer-factura-de-compra-sii.html">Factura de compra<small>Tutorial, compras afuera</small></a>
+          <a href="hacer-factura-exterior-sii.html">Servicios al exterior<small>Tutorial, clientes de afuera</small></a>
+        </div>
+      </details>
+      <details name="menu">
+        <summary>Renta<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="simulador-de-renta.html">Simular mi renta<small>Devolución o pago, con boletas</small></a>
+        </div>
+      </details>
+      <a class="al-dicc" href="diccionario.html" aria-current="page" aria-label="Diccionario"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12"/></svg><span>Diccionario</span></a>
+    </nav>
+    <div class="portada-sitio">
+    <h1 class="entra">Diccionario simple</h1>
+    <nav class="indice entra" style="--n:1" aria-label="Palabras">
+      <a href="#bruto">Bruto</a>
+      <a href="#retencion">Retención</a>
+      <a href="#liquido">Líquido</a>
+      <a href="#neto">Neto</a>
+      <a href="#iva">IVA</a>
+      <a href="#exento">Exento</a>
+      <a href="#credito-fiscal">Crédito fiscal</a>
+      <a href="#boleta-de-honorarios">Boleta de honorarios</a>
+      <a href="#factura">Factura</a>
+      <a href="#factura-de-compra">Factura de compra</a>
+      <a href="#nota-de-credito">Nota de crédito</a>
+      <a href="#emisor-y-receptor">Emisor y receptor</a>
+      <a href="#contribuyente">Contribuyente</a>
+      <a href="#giro">Giro</a>
+      <a href="#razon-social">Razón social</a>
+      <a href="#inicio-de-actividades">Inicio de actividades</a>
+      <a href="#certificado-digital">Certificado digital</a>
+      <a href="#formulario-29">Formulario 29</a>
+    </nav>
+    <section class="grupo" aria-labelledby="g-tu-boleta">
+      <div class="cabeza"><h2 id="g-tu-boleta">Tu boleta</h2><a href="boleta-de-honorarios.html">Calcúlala<svg class="i " aria-hidden="true"><use href="#der"/></svg></a></div>
+      <div class="fichas de-3">
+        <article class="carta palabra" id="bruto" style="--n:0">
+          <div class="dibujo" aria-hidden="true"><svg class="puntos" viewBox="0 0 100 100"><path class="p-claro" d="M60 10h40v90H0V20h60z"/><path class="p-claro" d="M0 0h100v10H60v10H0z"/></svg><span class="cifra">$ 100.000</span></div>
+          <h3>Bruto</h3>
+          <p class="tenue">El total de tu boleta, antes de la retención.</p>
+        </article>
+        <article class="carta palabra" id="retencion" style="--n:1">
+          <div class="dibujo" aria-hidden="true"><svg class="puntos" viewBox="0 0 100 100"><path class="p-apagado" d="M60 10h40v90H0V20h60z"/><path class="p-senal salta" d="M0 0h100v10H60v10H0z"/></svg><span class="cifra">$ 16.000</span></div>
+          <h3>Retención</h3>
+          <p class="tenue">La parte que va al SII como adelanto de tu impuesto: 16% en 2027.</p>
+        </article>
+        <article class="carta palabra" id="liquido" style="--n:2">
+          <div class="dibujo" aria-hidden="true"><svg class="puntos" viewBox="0 0 100 100"><path class="p-claro" d="M60 10h40v90H0V20h60z"/><path class="p-vacio" d="M0 0h100v10H60v10H0z"/></svg><span class="cifra">$ 84.000</span></div>
+          <h3>Líquido</h3>
+          <p class="tenue">Lo que recibes tú, ya sin la retención.</p>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" aria-labelledby="g-el-iva">
+      <div class="cabeza"><h2 id="g-el-iva">El IVA</h2><a href="factura-con-iva.html">Calcúlalo<svg class="i " aria-hidden="true"><use href="#der"/></svg></a></div>
+      <div class="fichas de-4">
+        <article class="carta palabra" id="neto" style="--n:0">
+          <div class="dibujo" aria-hidden="true"><div class="suma"><div class="bloque total"><small>Neto</small>100.000</div><div class="bloque hueco"><small>IVA</small>Aparte</div></div></div>
+          <h3>Neto</h3>
+          <p class="tenue">El precio antes de sumar el IVA.</p>
+        </article>
+        <article class="carta palabra" id="iva" style="--n:1">
+          <div class="dibujo" aria-hidden="true"><div class="suma"><div class="bloque"><small>Neto</small>100.000</div><div class="bloque iva salta"><small>IVA 19%</small>19.000</div><div class="bloque total"><small>Total</small>119.000</div></div></div>
+          <h3>IVA</h3>
+          <p class="tenue">El impuesto de 19% que se suma al neto.</p>
+        </article>
+        <article class="carta palabra" id="exento" style="--n:2">
+          <div class="dibujo" aria-hidden="true"><div class="suma"><div class="bloque hueco tachado"><small>IVA</small>19.000</div><div class="bloque total"><small>Total</small>100.000</div></div></div>
+          <h3>Exento</h3>
+          <p class="tenue">Una venta que no lleva IVA.</p>
+        </article>
+        <article class="carta palabra" id="credito-fiscal" style="--n:3">
+          <div class="dibujo" aria-hidden="true"><div class="suma"><div class="bloque"><small>IVA de ventas</small>19.000</div><div class="bloque iva salta"><small>IVA de compras</small>− 5.000</div><div class="bloque total"><small>Pagas</small>14.000</div></div></div>
+          <h3>Crédito fiscal</h3>
+          <p class="tenue">El IVA de tus compras, que puedes descontar del IVA de tus ventas.</p>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" aria-labelledby="g-los-documentos">
+      <div class="cabeza"><h2 id="g-los-documentos">Documentos</h2><a href="hacer-factura-sii.html">Haz una factura<svg class="i " aria-hidden="true"><use href="#der"/></svg></a></div>
+      <div class="fichas de-4">
+        <article class="carta palabra" id="boleta-de-honorarios" style="--n:0">
+          <div class="dibujo" aria-hidden="true"><div class="papelito "><b>Boleta de honorarios</b><div><span>Clases</span><span>100.000</span></div><div><span>Retención</span><span>− 16.000</span></div><div><strong>$ 84.000</strong></div></div></div>
+          <h3>Boleta de honorarios</h3>
+          <p class="tenue">Con ella cobras tu trabajo independiente.</p>
+        </article>
+        <article class="carta palabra" id="factura" style="--n:1">
+          <div class="dibujo" aria-hidden="true"><div class="papelito "><b>Factura</b><div><span>Neto</span><span>100.000</span></div><div><span>IVA 19%</span><span>19.000</span></div><div><strong>$ 119.000</strong></div></div></div>
+          <h3>Factura</h3>
+          <p class="tenue">Se la haces a un negocio cuando le vendes algo.</p>
+        </article>
+        <article class="carta palabra" id="factura-de-compra" style="--n:2">
+          <div class="dibujo" aria-hidden="true"><div class="paso"><span class="quien yo"><svg class="i " aria-hidden="true"><use href="#persona"/></svg><small>Tú compras</small></span><span class="via"><svg class="i viaja" aria-hidden="true"><use href="#factura"/></svg></span><span class="quien "><svg class="i " aria-hidden="true"><use href="#tienda"/></svg><small>Vendedor</small></span></div></div>
+          <h3>Factura de compra</h3>
+          <p class="tenue">La haces tú cuando compras, en lugar del vendedor.</p>
+        </article>
+        <article class="carta palabra" id="nota-de-credito" style="--n:3">
+          <div class="dibujo" aria-hidden="true"><div class="pila"><div class="papelito atras"><b>Factura</b><div><span>Total</span><span>119.000</span></div></div><div class="papelito "><b>Nota de crédito</b><div><span>Anula</span><span>− 119.000</span></div></div><span class="timbre salta">Anulada</span></div></div>
+          <h3>Nota de crédito</h3>
+          <p class="tenue">Anula una factura o le baja el monto.</p>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" aria-labelledby="g-quien-es-quien">
+      <div class="cabeza"><h2 id="g-quien-es-quien">Quién es quién</h2></div>
+      <div class="fichas de-4">
+        <article class="carta palabra" id="emisor-y-receptor" style="--n:0">
+          <div class="dibujo" aria-hidden="true"><div class="paso"><span class="quien yo"><svg class="i " aria-hidden="true"><use href="#persona"/></svg><small>Emisor</small></span><span class="via"><svg class="i viaja" aria-hidden="true"><use href="#boleta"/></svg></span><span class="quien "><svg class="i " aria-hidden="true"><use href="#empresa"/></svg><small>Receptor</small></span></div></div>
+          <h3>Emisor y receptor</h3>
+          <p class="tenue">El emisor hace el documento. El receptor lo recibe.</p>
+        </article>
+        <article class="carta palabra" id="contribuyente" style="--n:1">
+          <div class="dibujo" aria-hidden="true"><div class="paso tres"><span class="quien yo"><svg class="i " aria-hidden="true"><use href="#persona"/></svg><small>Persona</small></span><span class="quien yo"><svg class="i " aria-hidden="true"><use href="#tienda"/></svg><small>Negocio</small></span><span class="quien yo"><svg class="i " aria-hidden="true"><use href="#empresa"/></svg><small>Empresa</small></span></div></div>
+          <h3>Contribuyente</h3>
+          <p class="tenue">La persona o empresa a la que le toca pagar impuestos.</p>
+        </article>
+        <article class="carta palabra" id="giro" style="--n:2">
+          <div class="dibujo" aria-hidden="true"><div class="local"><span class="letrero turno"><i>Panadería</i><i>Diseño web</i><i>Librería</i></span><svg class="i grande" aria-hidden="true"><use href="#tienda"/></svg></div></div>
+          <h3>Giro</h3>
+          <p class="tenue">A qué se dedica un negocio.</p>
+        </article>
+        <article class="carta palabra" id="razon-social" style="--n:3">
+          <div class="dibujo" aria-hidden="true"><div class="local"><span class="letrero apagado">Café Ejemplo</span><svg class="i grande" aria-hidden="true"><use href="#tienda"/></svg><span class="letrero legal salta">Comercial Ejemplo SpA</span></div></div>
+          <h3>Razón social</h3>
+          <p class="tenue">El nombre legal de una empresa. Puede ser distinto al del letrero.</p>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" aria-labelledby="g-con-el-sii">
+      <div class="cabeza"><h2 id="g-con-el-sii">Con el SII</h2><a href="https://www.sii.cl">Ir a sii.cl<svg class="i " aria-hidden="true"><use href="#der"/></svg></a></div>
+      <div class="fichas de-3">
+        <article class="carta palabra" id="inicio-de-actividades" style="--n:0">
+          <div class="dibujo" aria-hidden="true"><div class="hoja"><small>Día</small><span>1</span><svg class="i bandera salta" aria-hidden="true"><use href="#inicio"/></svg></div></div>
+          <h3>Inicio de actividades</h3>
+          <p class="tenue">El aviso al SII de que empiezas a trabajar por tu cuenta o con un negocio.</p>
+        </article>
+        <article class="carta palabra" id="certificado-digital" style="--n:1">
+          <div class="dibujo" aria-hidden="true"><div class="papelito firma"><b>Factura</b><svg viewBox="0 0 160 60"><path pathLength="1" d="M8 42c10-30 24-38 26-22S18 52 26 48s18-26 26-24-6 22 2 22 14-20 22-20-4 20 6 18 12-16 20-14 2 14 12 12 14-8 34-10"/></svg><div><span>Firmada</span><svg class="i " aria-hidden="true"><use href="#ok"/></svg></div></div></div>
+          <h3>Certificado digital</h3>
+          <p class="tenue">Tu identidad en internet. Con él firmas las facturas.</p>
+        </article>
+        <article class="carta palabra" id="formulario-29" style="--n:2">
+          <div class="dibujo" aria-hidden="true"><div class="meses"><span class="listo" style="--m:0">Ene</span><span class="listo" style="--m:1">Feb</span><span class="listo" style="--m:2">Mar</span><span class="listo" style="--m:3">Abr</span><span class="listo" style="--m:4">May</span><span class="" style="--m:5">Jun</span><span class="" style="--m:6">Jul</span><span class="" style="--m:7">Ago</span><span class="" style="--m:8">Sep</span></div></div>
+          <h3>Formulario 29</h3>
+          <p class="tenue">Con él declaras el IVA y otros impuestos, mes a mes.</p>
+        </article>
+      </div>
+    </section>
+    <footer class="aviso">Explicaciones simplificadas, con montos de ejemplo. Fuentes: diccionario del SII (<a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-b.html">B</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-c.html">C</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-d.html">D</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-e.html">E</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-f.html">F</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-g.html">G</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-i.html">I</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-n.html">N</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-r.html">R</a>, <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/4669-v.html">V</a>) y <a href="https://www.sii.cl/destacados/boletas_honorarios/index.html">boletas 2027</a>. Revisado el 30-12-2026. No es un sitio del SII. <a href="terminos.html">Términos y condiciones</a>.</footer>
+    </div>
+  </main>
+  <script src="menu.js"></script>
+  <script src="diccionario.js"></script>
+</body>
+</html>

@@ -4,7 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Herramientas de contabilidad</title>
-  <meta name="description" content="Calculadoras y tutoriales del SII para boletas de honorarios y facturas en Chile.">
+  <meta name="description" content="Calculadoras y tutoriales del SII para boletas de honorarios, facturas y renta en Chile.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Herramientas de contabilidad">
+  <meta property="og:title" content="Herramientas de contabilidad">
+  <meta property="og:description" content="Calculadoras y tutoriales del SII para boletas de honorarios, facturas y renta en Chile.">
+  <meta property="og:url" content="https://paoolea.github.io/cuentas/">
+  <meta property="og:image" content="https://paoolea.github.io/cuentas/imagen/compartir.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herramientas de contabilidad: boletas y facturas en Chile">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Calculadoras y tutoriales del SII para boletas de honorarios, facturas y renta en Chile.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gilda+Display&display=swap">
   <link rel="stylesheet" href="estilo.css">
@@ -16,6 +29,7 @@
       <details name="menu">
         <summary>Boletas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="submenu">
+          <a href="cuanto-cobrar.html">Cuánto cobrar<small>Tu hora y tu proyecto</small></a>
           <a href="boleta-de-honorarios.html">Calcular una boleta<small>Líquido y bruto</small></a>
           <a href="emitir-boleta-sii.html">Hacer una boleta<small>Tutorial</small></a>
         </div>
@@ -29,12 +43,23 @@
           <a href="hacer-factura-exterior-sii.html">Servicios al exterior<small>Tutorial, clientes de afuera</small></a>
         </div>
       </details>
+      <details name="menu">
+        <summary>Renta<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="simulador-de-renta.html">Simular mi renta<small>Devolución o pago, con boletas</small></a>
+        </div>
+      </details>
+      <a class="al-dicc" href="diccionario.html" aria-label="Diccionario"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12"/></svg><span>Diccionario</span></a>
     </nav>
     <div class="portada-sitio">
     <h1 class="entra">Herramientas de contabilidad</h1>
     <section class="seccion" id="boletas" aria-labelledby="t-boletas">
     <h2 class="entra" id="t-boletas">Boletas</h2>
     <div class="lista">
+      <a class="carta entra" style="--n:1" href="cuanto-cobrar.html">
+        <div class="escena tu-hora" aria-hidden="true"><strong>$ ? <small>la hora</small></strong><div><i style="height:70%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:0%"></i><i style="height:0%"></i><i style="height:90%"></i><i style="height:75%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:85%"></i><i style="height:0%"></i><i style="height:75%"></i><i style="height:90%"></i><i style="height:60%"></i></div></div>
+        <div class="leyenda"><div><h3>Cuánto cobrar</h3><p class="tenue">Por hora o por proyecto</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      </a>
       <a class="carta entra" style="--n:1" href="boleta-de-honorarios.html">
         <div class="escena" aria-hidden="true"><div class="papelito"><b>Boleta de honorarios</b><div><span>Bruto</span><span>100.000</span></div><div><span>Retención</span><span>16.000</span></div><div><strong>$ 84.000</strong></div></div></div>
         <div class="leyenda"><div><h3>Calcular una boleta</h3><p class="tenue">Del líquido al bruto, y al revés</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
@@ -63,6 +88,24 @@
       <a class="carta entra" style="--n:6" href="hacer-factura-exterior-sii.html">
         <div class="escena" aria-hidden="true"><div class="papelito"><b>Exportación</b><div><span>Diseño web</span><span>1.000</span></div><div><span>IVA</span><span>No lleva</span></div><div><strong>US$ 1.000</strong></div></div></div>
         <div class="leyenda"><div><h3>Servicios al exterior</h3><p class="tenue">Factura para clientes de afuera</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      </a>
+    </div>
+    </section>
+    <section class="seccion" id="renta" aria-labelledby="t-renta">
+    <h2 class="entra" id="t-renta" style="--n:4">Renta</h2>
+    <div class="lista">
+      <a class="carta entra" style="--n:7" href="simulador-de-renta.html">
+        <div class="escena ramas" aria-hidden="true"><svg viewBox="0 0 440 170"><path class="r1" d="M8 20C150 20 150 8 292 8V88C150 88 150 100 8 100Z"/><path class="r2" d="M8 100C150 100 150 104 292 104V130C150 130 150 126 8 126Z"/><path class="r3" d="M8 126C150 126 150 146 292 146V164C150 164 150 144 8 144Z"/><path class="n0" d="M4 20V144"/><path class="n1" d="M296 8V88"/><path class="n2" d="M296 104V130"/><path class="n3" d="M296 146V164"/><text x="310" y="53">Cotizaciones</text><text class="t2" x="310" y="122">Impuesto</text><text class="t3" x="310" y="160">Vuelve a ti</text></svg></div>
+        <div class="leyenda"><div><h3>Simular mi renta</h3><p class="tenue">¿Te devuelven o te toca pagar?</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      </a>
+    </div>
+    </section>
+    <section class="seccion" id="palabras" aria-labelledby="t-palabras">
+    <h2 class="entra" id="t-palabras">Palabras</h2>
+    <div class="lista">
+      <a class="carta entra ancha" href="diccionario.html">
+        <div class="escena nube" aria-hidden="true"><span>Bruto</span><span>Giro</span><span class="activo">Líquido</span><span>Neto</span><span>Exento</span><span>Razón social</span><span>Retención</span></div>
+        <div class="leyenda"><div><h3>Diccionario simple</h3><p class="tenue">Cada palabra, una frase y un dibujo</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
       </a>
     </div>
     </section>

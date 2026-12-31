@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Fuente de compartir.png, la imagen que aparece al mandar el enlace. Se fotografía a 1200 x 630. -->
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Imagen para compartir</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gilda+Display&display=block">
+  <link rel="stylesheet" href="../estilo.css">
+  <style>
+    body { width: 1200px; height: 630px; overflow: hidden; position: relative; background-size: 30px 30px; }
+    .fondo { position: absolute; inset: 44px; border-radius: 72px; display: grid; place-content: center; justify-items: center; text-align: center; }
+    h1 { font-size: 84px; line-height: 1; position: relative; z-index: 1; }
+    p { font-size: 25px; color: var(--tenue); margin-top: 30px; }
+    .papelito { position: absolute; width: 214px; padding: 18px; font-size: 16px; gap: 10px; text-align: left; border-radius: 9px; }
+    .papelito div { padding-top: 10px; } .papelito b { font-size: 19.5px; white-space: nowrap; } .papelito strong { font-size: 36px; }
+    .izq { left: 32px; bottom: 30px; rotate: -7deg; }
+    .der { right: 32px; top: 30px; rotate: 7deg; }
+    .naranja { color: #b83a12; }
+  </style>
+</head>
+<body>
+  <div class="carta fondo">
+    <div class="papelito izq"><b>Boleta de honorarios</b><div><span>Bruto</span><span>100.000</span></div><div class="naranja"><span>Retención</span><span>16.000</span></div><div><strong>$ 84.000</strong></div></div>
+    <div class="papelito der"><b>Factura</b><div><span>Neto</span><span>100.000</span></div><div class="naranja"><span>IVA 19%</span><span>19.000</span></div><div><strong>$ 119.000</strong></div></div>
+    <h1>Herramientas<br>de contabilidad</h1>
+    <p>Boletas y facturas en Chile</p>
+  </div>
+</body>
+</html>

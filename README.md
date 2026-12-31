@@ -1,13 +1,17 @@
 # Cuentas
 
-Herramientas de contabilidad: calculadoras web para boletas de honorarios y facturas con IVA en Chile, y tutoriales para emitir boletas y facturas en el SII. Son HTML, CSS y JavaScript sin dependencias: basta con abrir `index.html`, y se pueden publicar tal cual en GitHub Pages.
+Herramientas de contabilidad: calculadoras web para boletas de honorarios y facturas con IVA en Chile, tutoriales para emitir boletas y facturas en el SII, un simulador de renta y un diccionario. Son HTML, CSS y JavaScript sin dependencias: basta con abrir `index.html`, y se pueden publicar tal cual en GitHub Pages.
 
 ## Archivos
 
-- `index.html`: herramientas por sección, Boletas y Facturas.
+- `index.html`: herramientas por sección: Boletas, Facturas, Renta y Palabras.
 - `boleta-de-honorarios.html` y `factura-con-iva.html`: una página por herramienta.
+- `cuanto-cobrar.html`: valor por hora y por proyecto. El cálculo está en `cobrar.js`, los controles en `cobrar-pagina.js` y su diseño en `cobrar.css`.
+- `simulador-de-renta.html`: estima si te devuelven o pagas en la Operación Renta 2027, con boletas y sueldo. `renta.js` tiene los valores del año y el cálculo; `renta-pagina.js`, el formulario y el dibujo; `renta.css`, su diseño.
 - `emitir-boleta-sii.html`, `hacer-factura-sii.html`, `hacer-factura-de-compra-sii.html` y `hacer-factura-exterior-sii.html`: los tutoriales, un paso por pantalla. Las pantallas del SII son ilustraciones con datos de ejemplo.
 - `tutorial.css` y `tutorial.js`: diseño y animación comunes de los tutoriales.
+- `diccionario.html`, `diccionario.css` y `diccionario.js`: las palabras de las calculadoras y los tutoriales, cada una con un dibujo. Definiciones según el diccionario del SII.
+- `imagen/compartir.png`: la imagen que aparece al mandar el enlace. Se hace fotografiando `imagen/compartir.html` a 1200 x 630. Si cambia el nombre del sitio, cambiarlo ahí y en las etiquetas `og:` de cada página.
 - `terminos.html`: términos y condiciones, enlazados desde todas las páginas.
 - `menu.js`: cierra el menú de secciones.
 - `calculos.js`: tasas y cálculos.
@@ -20,6 +24,16 @@ Los cálculos se hacen en el navegador. No se guarda ni se envía nada. Las letr
 ## Tasas
 
 Retención de 16% en 2027 y 17% desde 2028, según el [SII](https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html). IVA de 19%.
+
+## Renta
+
+Los valores del simulador están al comienzo de `renta.js`, cada uno con su fuente. Para otro año, agregar otro bloque en `ANIOS` y actualizar la página.
+
+- Los tramos salen del artículo 52 de la Ley de la Renta por la UTA de diciembre de 2026. Compararlos con la tabla del SII cuando la publique.
+- Las cotizaciones de las boletas no se rebajan de la renta al usar gastos presuntos: lo dice el artículo 50 y así lo calcula la guía del SII. Un documento de la Subsecretaría de Previsión Social de diciembre de 2025 sí las rebaja; aquí manda la ley.
+- Sobre el tope anual, con cobertura total, la AFP se limita a su tasa legal. La norma no es clara en ese caso.
+
+Las pruebas repiten los ejemplos de la [Guía Práctica de Renta 2026](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf) del SII.
 
 ## Pruebas
 
