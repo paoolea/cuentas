@@ -76,6 +76,29 @@ test("otros ingresos", () => {
   }
 });
 
+test("APV: ejemplo de la guía del SII, página 32", () => {
+  // Renta de 15.600.000 y APV directo de 400.000: impuesto de 157.368.
+  const r = R.calcular({ boletas: 15600000 / .7, cobertura: "no", afp: .1046, apvB: 400000 }, v26);
+  assert.equal(r.impuestoTabla, 157368);
+  assert.equal(r.ahorroApv, 16000);
+  assert.equal(R.topesApv(v26).rebaja, 23836776);
+});
+
+test("APV: topes y límites", () => {
+  const n = (d) => R.calcular({ boletas: 0, afp: R.AFP.Uno, cobertura: "total", ...d });
+  const base = n({ boletas: 60000000 }), b = n({ boletas: 60000000, apvB: 1e9 });
+  assert.equal(base.renta - b.renta, 25007100);
+  assert.equal(b.resultado - base.resultado, b.ahorroApv);
+  // No rebaja arriendos.
+  assert.equal(n({ arriendos: 20000000, apvB: 2000000 }).ahorroApv, 0);
+  assert.equal(n({ boletas: 1000000, arriendos: 20000000, apvB: 2000000 }).rebajaApv, 700000);
+  // Régimen A: 15% con tope de 6 UTM, sin tocar el resultado.
+  const a = n({ boletas: 60000000, apvA: 1000000 });
+  assert.equal(a.bonoApv, 150000);
+  assert.equal(a.resultado, base.resultado);
+  assert.equal(n({ boletas: 1, apvA: 9000000 }).bonoApv, 436812);
+});
+
 test("casos de 2027", () => {
   const n = (d) => R.calcular({ afp: R.AFP.Uno, cobertura: "total", ...d });
   assert.equal(R.minimoBoletas(v27), 2767765);

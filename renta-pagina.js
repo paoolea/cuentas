@@ -11,6 +11,16 @@
   for (const [nombre, tasa] of Object.entries(R.AFP)) $("afp").add(new Option(nombre, tasa));
 
   const OTROS = ["plataformas", "arriendos", "intereses", "fondos", "ganancias"];
+  const T = R.topesApv(V);
+  function explicaApv(regimen, monto, r) {
+    if (regimen === "a") return monto
+      ? `El Estado suma ${pesos(r.bonoApv)} a tu APV, si cotizaste en una AFP en 2026. No cambia tu renta.`
+      : `El Estado suma un 15% a tu APV, hasta ${pesos(T.bono)} al año. No cambia tu renta.`;
+    if (!monto) return `Baja la renta que paga impuesto, hasta ${pesos(T.rebaja)} al año. No pongas lo que ya te descontó tu empleador.`;
+    return r.ahorroApv > 0 ? `Baja tu impuesto en ${pesos(r.ahorroApv)}. Si lo retiras antes de pensionarte, pagas un impuesto especial.`
+      : "En este caso no baja tu impuesto.";
+  }
+
   const EXPLICA = {
     total: "Es la que corre si no eliges nada.",
     parcial: "La marcas al declarar. Salud y AFP van por el 90%, y tus licencias médicas pagan menos.",
@@ -120,6 +130,10 @@
     for (const id of OTROS) datos[id] = otros.includes(id) ? C.leer($(id).value) ?? 0 : 0;
     datos.contribuciones = datos.arriendos ? C.leer($("contribuciones").value) ?? 0 : 0;
     datos.ppm = marcado("ppm") === "si";
+    const apv = marcado("apv"), montoApv = C.leer($("apv").value) ?? 0;
+    datos.apvA = apv === "a" ? montoApv : 0;
+    datos.apvB = apv === "b" ? montoApv : 0;
+    document.querySelector(".con-apv").hidden = apv === "no";
     document.querySelectorAll("[data-otro]").forEach((e) => { e.hidden = !otros.includes(e.dataset.otro); });
     document.querySelector(".otros").hidden = !otros.length;
     const hayOtros = OTROS.some((id) => datos[id]);
@@ -128,6 +142,7 @@
     vacio = !datos.boletas && !hayOtros;
     const r = R.calcular(vacio ? { ...datos, boletas: 12000000, sueldo: 0, cobertura: "total" } : datos);
     const res = vacio ? 0 : r.resultado;
+    $("apv-efecto").textContent = explicaApv(apv, vacio ? 0 : montoApv, r);
     sinRetencion = !vacio && r.retencion === r.impago;
     $("titulo-flujo").textContent = hayOtros ? "De dónde sale y a dónde va" : "A dónde va tu retención";
 
@@ -146,6 +161,7 @@
     const avisos = [];
     if (vacio) avisos.push("De cada boleta te retienen el 15,25%. Primero paga tus cotizaciones, después el impuesto, y solo lo que sobra vuelve.");
     else {
+      if (datos.sueldo > 10000000) avisos.push("Revisa el sueldo: va lo de un mes, no lo del año.");
       if (r.bajoMinimo && r.retencion) avisos.push(`Con menos de ${pesos(R.minimoBoletas(V))} al año en boletas no es obligatorio cotizar.`);
       if (r.sobreTope) avisos.push("Pasas el tope anual para cotizar, así que solo cotizas hasta ahí. Confirma este caso en el SII.");
       else if (r.cotiza && cobertura === "total" && !r.impago) avisos.push("Con cobertura total, toda la retención se va a tus cotizaciones. Lo de la AFP queda en tu cuenta.");
@@ -160,11 +176,12 @@
 
     const c = r.cotizaciones, n = (x) => (vacio ? 0 : x), si = (nombre, x) => (x ? [[nombre, x]] : []);
     const filas = [["Te retuvieron en boletas", n(r.retencion - r.pagoMensual)],
-      ...(datos.plataformas ? [[datos.ppm ? "Pagaste cada mes por plataformas" : "Debiste pagar por plataformas", r.pagoMensual]] : []), ["Seguro de invalidez", n(c.sis)], ["Seguro de accidentes", n(c.accidentes)],
+      ...(datos.plataformas ? [[datos.ppm ? "Pagaste tú cada mes" : "Debiste pagar cada mes", r.pagoMensual]] : []), ["Seguro de invalidez", n(c.sis)], ["Seguro de accidentes", n(c.accidentes)],
       ["Ley SANNA", n(c.sanna)], ["Salud", n(c.salud)], ["AFP", n(c.afp)], null,
-      ["Boletas", n(datos.boletas)], ...si("Plataformas digitales", datos.plataformas), ["Gastos presuntos", -n(r.gastos)],
+      ["Boletas", n(datos.boletas)], ...si("Sin retención", datos.plataformas), ["Gastos presuntos", -n(r.gastos)],
       ...(datos.sueldo ? [["Sueldo del año, ya descontado", n(r.rentaSueldo)]] : []),
       ...si("Arriendos", datos.arriendos), ...si(r.interesesExentos ? "Intereses, exentos" : "Intereses", datos.intereses), ...si("Criptoactivos y extranjero", datos.ganancias),
+      ...si("APV régimen B", -r.rebajaApv),
       ["Renta que paga impuesto", n(r.renta)], ["Impuesto según la tabla", n(r.impuestoTabla)],
       ...si("Rebaja por contribuciones", -r.creditoContribuciones), ...si("10% de fondos mutuos y acciones", r.impuestoFondos),
       ["Impuesto del año", n(r.impuestoAnual)],
@@ -175,7 +192,7 @@
 
   campoMonto($("boletas"));
   campoMonto($("sueldo"));
-  for (const id of [...OTROS, "contribuciones"]) campoMonto($(id));
+  for (const id of [...OTROS, "contribuciones", "apv"]) campoMonto($(id));
   document.querySelectorAll("input[type=radio], input[type=checkbox], select").forEach((e) => e.addEventListener("change", mostrar));
   new ResizeObserver(dibujar).observe($("flujo"));
   window.addEventListener("pageshow", mostrar);

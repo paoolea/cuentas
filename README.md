@@ -35,7 +35,10 @@ Los valores del simulador están al comienzo de `renta.js`, cada uno con su fuen
 - Los arriendos entran completos (art. 20 N° 1 b) y las contribuciones son crédito sin devolución (art. 56 N° 5).
 - Los intereses están exentos hasta 20 UTM solo si lo demás es sueldo (art. 57).
 - Fondos y acciones del artículo 107 pagan 10% único por las ventas de 2026. Desde 2027 dejan de ser renta (Ley 21.850): quitarlos al agregar ese año.
+- APV: el régimen B rebaja sueldo y honorarios, no arriendos ni inversiones, hasta 600 UF y también con gastos presuntos (art. 42 bis y 50). El régimen A suma un 15% a la cuenta, hasta 6 UTM, y no toca el impuesto; además no puede pasar de 10 veces lo cotizado en la AFP ese año (art. 20 O del DL 3.500), y eso la página no lo calcula.
 - Sobre el tope anual, con cobertura total, la AFP se limita a su tasa legal. La norma no es clara en ese caso.
+
+Con los valores de 2025, 21 casos dieron lo mismo que el [simulador de Monedario](https://monedario.cl/calculadoras/operacion-renta/) el 30-12-2026, con $1 de redondeo como máximo. Ese cubre la renta de 2025 y este la de 2026.
 
 Las pruebas repiten los ejemplos de la [Guía Práctica de Renta 2026](https://www.sii.cl/servicios_online/renta/guia_practica_renta_2026.pdf) del SII.
 

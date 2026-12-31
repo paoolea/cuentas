@@ -30,6 +30,7 @@
 
   const GASTOS = .3, TOPE_GASTOS_UTA = 15, BASE_COTIZACION = .8, MINIMOS_PARA_COTIZAR = 4;
   const UNICO_FONDOS = .1, EXENTO_INTERESES_UTM = 20;
+  const TOPE_APV_UF = 600, BONO_APV = .15, TOPE_BONO_UTM = 6;
 
   function impuesto(renta, uta) {
     const [, factor, rebaja] = TRAMOS.find(([hasta]) => renta <= hasta * uta);
@@ -37,10 +38,11 @@
   }
 
   // datos: { boletas, sueldo (bruto al mes), meses, cobertura: "total" | "parcial" | "no", afp (tasa) }
-  // Opcionales, montos del año: plataformas y ppm (si pagó su 15,25% cada mes), arriendos y contribuciones,
+  // Opcionales, montos del año: plataformas (y otras boletas sin retención) y ppm (si pagó su 15,25% cada mes), arriendos y contribuciones,
   // intereses (reales), fondos (ganancia del art. 107) y ganancias (cripto, afuera y lo demás que va al impuesto anual).
+  // apvA y apvB: ahorro del año en cada régimen, depositado por la persona y no por su empleador.
   function calcular(datos, v = ANIOS[2027]) {
-    const { cobertura, afp, plataformas = 0, ppm = true, arriendos = 0, contribuciones = 0, intereses = 0, fondos = 0, ganancias = 0 } = datos;
+    const { cobertura, afp, plataformas = 0, ppm = true, arriendos = 0, contribuciones = 0, intereses = 0, fondos = 0, ganancias = 0, apvA = 0, apvB = 0 } = datos;
     // Lo que pagan los usuarios por una plataforma es honorario: Resolución 128 de 2025 y Oficio 422 de 2026 del SII.
     const boletas = datos.boletas + plataformas;
     const sueldo = datos.sueldo || 0;
@@ -78,15 +80,20 @@
     // Intereses exentos: hasta 20 UTM y solo si lo demás es sueldo (art. 57).
     const interesesExentos = intereses > 0 && intereses <= EXENTO_INTERESES_UTM * v.utm && !(boletas || arriendos || fondos || ganancias);
     // Los arriendos entran completos, sin rebajar gastos (art. 20 N° 1 b y 39 N° 3).
-    const renta = boletas - gastos + rentaSueldo + arriendos + (interesesExentos ? 0 : intereses) + ganancias;
+    // APV régimen B: rebaja solo sueldo y honorarios, también con gastos presuntos (art. 42 bis y 50).
+    const rebajaApv = Math.round(Math.min(apvB, TOPE_APV_UF * v.uf, boletas - gastos + rentaSueldo));
+    // Régimen A: el bono va a la cuenta de APV y no toca el impuesto (art. 20 O del DL 3.500).
+    const bonoApv = Math.round(Math.min(apvA * BONO_APV, TOPE_BONO_UTM * v.utm));
+    const renta = boletas - gastos + rentaSueldo - rebajaApv + arriendos + (interesesExentos ? 0 : intereses) + ganancias;
     const impuestoTabla = Math.round(impuesto(renta, v.uta));
     // Las contribuciones bajan el impuesto, pero lo que sobra no se devuelve (art. 56 N° 5).
     const creditoContribuciones = arriendos ? Math.min(contribuciones, impuestoTabla) : 0;
+    const ahorroApv = Math.max(0, Math.round(impuesto(renta + rebajaApv, v.uta)) - (arriendos ? contribuciones : 0)) - (impuestoTabla - creditoContribuciones);
     const impuestoFondos = Math.round(fondos * UNICO_FONDOS); // Impuesto único, aparte de la tabla (art. 107).
     const impuestoAnual = impuestoTabla - creditoContribuciones + impuestoFondos;
 
     return {
-      retencion, pagoMensual, impago, impuestoTabla, creditoContribuciones, impuestoFondos, interesesExentos, impuestoSueldo, cotizaciones, totalCotizaciones, gastos, rentaSueldo, renta, impuestoAnual,
+      rebajaApv, bonoApv, ahorroApv, retencion, pagoMensual, impago, impuestoTabla, creditoContribuciones, impuestoFondos, interesesExentos, impuestoSueldo, cotizaciones, totalCotizaciones, gastos, rentaSueldo, renta, impuestoAnual,
       resultado: queda - impago + impuestoSueldo - impuestoAnual, // Positivo: devolución. Negativo: pago.
       cotiza, bajoMinimo: cobertura !== "no" && bajoMinimo,
       sobreTope: cotiza && imponible > cupo,
@@ -94,7 +101,8 @@
     };
   }
 
-  const api = { ANIOS, AFP, impuesto, calcular, minimoBoletas: (v) => Math.ceil(MINIMOS_PARA_COTIZAR * v.minimo / BASE_COTIZACION) };
+  const topesApv = (v) => ({ rebaja: Math.round(TOPE_APV_UF * v.uf), bono: TOPE_BONO_UTM * v.utm });
+  const api = { topesApv, ANIOS, AFP, impuesto, calcular, minimoBoletas: (v) => Math.ceil(MINIMOS_PARA_COTIZAR * v.minimo / BASE_COTIZACION) };
   if (typeof module !== "undefined") module.exports = api;
   else raiz.Renta = api;
 })(this);
