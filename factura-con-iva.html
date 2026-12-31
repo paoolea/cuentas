@@ -13,9 +13,22 @@
   <main>
     <nav class="menu-sitio" aria-label="Herramientas">
       <a href="index.html">Inicio</a>
-      <a href="boleta-de-honorarios.html">Boleta</a>
-      <a href="factura-con-iva.html" aria-current="page">IVA</a>
-      <a href="emitir-boleta-sii.html">Tutorial</a>
+      <details name="menu">
+        <summary>Boletas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="boleta-de-honorarios.html">Calcular una boleta<small>Líquido y bruto</small></a>
+          <a href="emitir-boleta-sii.html">Hacer una boleta<small>Tutorial</small></a>
+        </div>
+      </details>
+      <details name="menu" class="aqui">
+        <summary>Facturas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="factura-con-iva.html" aria-current="page">Calcular el IVA<small>Neto, IVA y total</small></a>
+          <a href="hacer-factura-sii.html">Hacer una factura<small>Tutorial, con IVA o exenta</small></a>
+          <a href="hacer-factura-de-compra-sii.html">Factura de compra<small>Tutorial, compras afuera</small></a>
+          <a href="hacer-factura-exterior-sii.html">Factura al exterior<small>Tutorial, clientes de afuera</small></a>
+        </div>
+      </details>
     </nav>
     <div class="calculadora">
       <div class="entrada">
@@ -27,7 +40,7 @@
             <button type="button" id="borrar">Borrar</button>
           </div>
         </div>
-        <p class="pie entra" style="--n:3">IVA de 19%. El cálculo se hace en tu navegador y no se guarda ni se envía.</p>
+        <p class="pie entra" style="--n:3">IVA de 19%. El cálculo se hace en tu navegador y no se guarda ni se envía. Es una herramienta de apoyo: confirma en el <a href="https://www.sii.cl">SII</a>. <a href="terminos.html">Términos y condiciones</a>.</p>
       </div>
       <div class="carta resultados entra" style="--n:1">
         <section class="tarjeta entra" style="--n:3">
@@ -79,5 +92,6 @@
   <script src="calculos.js"></script>
   <script src="pagina.js"></script>
   <script src="movimiento.js"></script>
+  <script src="menu.js"></script>
 </body>
 </html>

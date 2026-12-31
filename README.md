@@ -1,12 +1,15 @@
 # Cuentas
 
-Herramientas de contabilidad: calculadoras web para boletas de honorarios y facturas con IVA en Chile, y un tutorial para emitir la primera boleta en el SII. Son HTML, CSS y JavaScript sin dependencias: basta con abrir `index.html`, y se pueden publicar tal cual en GitHub Pages.
+Herramientas de contabilidad: calculadoras web para boletas de honorarios y facturas con IVA en Chile, y tutoriales para emitir boletas y facturas en el SII. Son HTML, CSS y JavaScript sin dependencias: basta con abrir `index.html`, y se pueden publicar tal cual en GitHub Pages.
 
 ## Archivos
 
-- `index.html`: lista de herramientas.
+- `index.html`: herramientas por sección, Boletas y Facturas.
 - `boleta-de-honorarios.html` y `factura-con-iva.html`: una página por herramienta.
-- `emitir-boleta-sii.html`: el tutorial, un paso por pantalla. Las pantallas del SII son ilustraciones con datos de ejemplo.
+- `emitir-boleta-sii.html`, `hacer-factura-sii.html`, `hacer-factura-de-compra-sii.html` y `hacer-factura-exterior-sii.html`: los tutoriales, un paso por pantalla. Las pantallas del SII son ilustraciones con datos de ejemplo.
+- `tutorial.css` y `tutorial.js`: diseño y animación comunes de los tutoriales.
+- `terminos.html`: términos y condiciones, enlazados desde todas las páginas.
+- `menu.js`: cierra el menú de secciones.
 - `calculos.js`: tasas y cálculos.
 - `pagina.js`: el campo de monto, los resultados y los botones.
 - `movimiento.js`: la animación y el tamaño de los resultados.

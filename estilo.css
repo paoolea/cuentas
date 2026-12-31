@@ -31,6 +31,18 @@ main { max-width: 92rem; margin: 0 auto; padding: 0 var(--lado); }
 .menu-sitio a:hover { background: var(--gris2); }
 .menu-sitio a[aria-current] { background: var(--tinta); color: var(--claro); }
 
+.menu-sitio details { position: relative; }
+.menu-sitio summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .35rem; padding: .55rem .7rem .55rem .9rem; border-radius: 99px; transition: background .25s; }
+.menu-sitio summary::-webkit-details-marker { display: none; }
+.menu-sitio summary .i { width: .95rem; height: .95rem; transition: rotate .3s var(--curva); }
+.menu-sitio summary:hover, .menu-sitio details[open] summary { background: var(--gris2); }
+.menu-sitio details[open] summary .i { rotate: 180deg; }
+.menu-sitio .aqui summary, .menu-sitio .aqui[open] summary { background: var(--tinta); color: var(--claro); }
+.submenu { position: absolute; z-index: 10; top: calc(100% + .5rem); left: 0; width: max-content; display: grid; gap: .2rem; padding: .6rem; background: var(--caja); color: var(--claro); border-radius: 1.5rem; box-shadow: 0 0 0 5px var(--gris); }
+.menu-sitio .submenu a { border-radius: 1rem; padding: .75rem 1rem; font: 400 1.25rem/1.15 var(--serif); text-transform: none; letter-spacing: 0; }
+.submenu small { display: block; font: 400 .78rem/1.4 var(--mono); color: var(--tenue); }
+.menu-sitio .submenu a:hover, .menu-sitio .submenu a[aria-current] { background: var(--caja2); }
+
 /* Calculadoras. En el celular: monto, resultados y al final la nota. */
 .calculadora { display: grid; gap: 1.25rem clamp(1.5rem, 4vw, 4.5rem); padding: .5rem 0 1.5rem; }
 .entrada { display: contents; }
@@ -85,12 +97,14 @@ main:has(input[value="2028"]:checked) .con-16 { visibility: hidden; }
 
 /* Portada */
 .portada-sitio h1 { font-size: clamp(2.4rem, 1.2rem + 5vw, 5.4rem); line-height: 1; padding: clamp(.5rem, 3vh, 2rem) 0 clamp(1.2rem, 4vh, 2.5rem); }
+.seccion { scroll-margin-top: 1rem; padding-bottom: clamp(1rem, 3vh, 2rem); }
+.seccion > h2 { font-size: clamp(1.7rem, 1.1rem + 1.8vw, 2.9rem); line-height: 1.1; padding-bottom: .9rem; }
 .lista { display: grid; gap: 1rem; padding-bottom: 1.5rem; }
 .lista .carta { text-decoration: none; padding: clamp(1.3rem, 2.2vw, 2.1rem); display: flex; flex-direction: column; gap: 1.6rem; transition: translate .45s var(--curva); }
 .lista .carta:hover { translate: 0 -8px; }
 .escena { flex: 1; display: grid; place-content: center; justify-items: center; min-height: 13rem; }
 .leyenda { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
-.leyenda h2 { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.5rem); line-height: 1.05; margin-bottom: .4rem; }
+.leyenda h3 { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.5rem); line-height: 1.05; margin-bottom: .4rem; }
 .leyenda .i { box-sizing: content-box; padding: .8rem; border-radius: 50%; background: var(--caja2); transition: background .25s, color .25s; }
 .lista .carta:hover .leyenda .i { background: var(--senal); color: var(--tinta); }
 .papelito { width: 13.5rem; background: #fbfcf9; color: var(--tinta); border-radius: .4rem; padding: 1.1rem; rotate: -4deg; display: grid; gap: .55rem; font-size: .8rem; transition: rotate .5s var(--curva); }
@@ -114,13 +128,29 @@ main:has(input[value="2028"]:checked) .con-16 { visibility: hidden; }
   .centro { align-self: center; gap: 1.5rem; }
   #nota { order: 1; } .tarjeta:has(#nota) dl { order: 2; }
   .resultados { grid-template-columns: 1fr 1fr; }
-  .lista { grid-template-columns: repeat(3, 1fr); min-height: min(44rem, 68dvh); }
+  .lista { grid-template-columns: repeat(2, 1fr); }
 }
+
+@media (min-width: 76rem) { #facturas .lista { grid-template-columns: repeat(4, 1fr); } #facturas .leyenda h3 { font-size: 1.7rem; } }
+
+@media (max-width: 57.99rem) { .menu-sitio { position: relative; } .menu-sitio details { position: static; } .submenu { top: 100%; right: 0; width: auto; } }
+
+/* Términos y avisos */
+.aviso { font-size: .82rem; color: var(--suave); padding-bottom: 1.8rem; }
+.aviso a { color: var(--tinta); }
+.terminos { display: grid; gap: 1rem; padding-bottom: 1.5rem; }
+.terminos .carta { padding: clamp(1.3rem, 2.2vw, 2.1rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.6rem; }
+.terminos .i { width: 3.4rem; height: 3.4rem; stroke-width: .9; }
+.terminos h2 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem); line-height: 1.08; margin-bottom: .6rem; }
+.terminos p { color: var(--tenue); font-size: .88rem; } .terminos a { color: var(--claro); }
+@media (min-width: 40rem) { .terminos { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) { .terminos { grid-template-columns: repeat(3, 1fr); } .terminos .carta { min-height: 17rem; } }
 
 /* Movimiento: todo entra en orden, y entre páginas se funden */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .entra { animation: entra .75s var(--curva) backwards; animation-delay: calc(var(--n, 0) * 80ms); }
+  .submenu { animation: entra .35s var(--curva); }
   .crece { animation: crece .8s var(--curva) backwards .55s; transform-origin: left; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

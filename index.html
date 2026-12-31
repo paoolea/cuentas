@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Herramientas de contabilidad</title>
-  <meta name="description" content="Calculadoras para boletas de honorarios y facturas con IVA en Chile, y un tutorial para emitir tu boleta en el SII.">
+  <meta name="description" content="Calculadoras y tutoriales del SII para boletas de honorarios y facturas en Chile.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gilda+Display&display=swap">
   <link rel="stylesheet" href="estilo.css">
@@ -13,27 +13,62 @@
   <main>
     <nav class="menu-sitio" aria-label="Herramientas">
       <a href="index.html" aria-current="page">Inicio</a>
-      <a href="boleta-de-honorarios.html">Boleta</a>
-      <a href="factura-con-iva.html">IVA</a>
-      <a href="emitir-boleta-sii.html">Tutorial</a>
+      <details name="menu">
+        <summary>Boletas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="boleta-de-honorarios.html">Calcular una boleta<small>Líquido y bruto</small></a>
+          <a href="emitir-boleta-sii.html">Hacer una boleta<small>Tutorial</small></a>
+        </div>
+      </details>
+      <details name="menu">
+        <summary>Facturas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="submenu">
+          <a href="factura-con-iva.html">Calcular el IVA<small>Neto, IVA y total</small></a>
+          <a href="hacer-factura-sii.html">Hacer una factura<small>Tutorial, con IVA o exenta</small></a>
+          <a href="hacer-factura-de-compra-sii.html">Factura de compra<small>Tutorial, compras afuera</small></a>
+          <a href="hacer-factura-exterior-sii.html">Factura al exterior<small>Tutorial, clientes de afuera</small></a>
+        </div>
+      </details>
     </nav>
     <div class="portada-sitio">
     <h1 class="entra">Herramientas de contabilidad</h1>
+    <section class="seccion" id="boletas" aria-labelledby="t-boletas">
+    <h2 class="entra" id="t-boletas">Boletas</h2>
     <div class="lista">
       <a class="carta entra" style="--n:1" href="boleta-de-honorarios.html">
         <div class="escena" aria-hidden="true"><div class="papelito"><b>Boleta de honorarios</b><div><span>Bruto</span><span>100.000</span></div><div><span>Retención</span><span>16.000</span></div><div><strong>$ 84.000</strong></div></div></div>
-        <div class="leyenda"><div><h2>Boleta de honorarios</h2><p class="tenue">Del líquido al bruto, y al revés</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+        <div class="leyenda"><div><h3>Calcular una boleta</h3><p class="tenue">Del líquido al bruto, y al revés</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
       </a>
-      <a class="carta entra" style="--n:2" href="factura-con-iva.html">
-        <div class="escena suma" aria-hidden="true"><div class="bloque"><small>Neto</small>100.000</div><div class="bloque iva"><small>IVA 19%</small>19.000</div><div class="bloque total"><small>Total</small>$ 119.000</div></div>
-        <div class="leyenda"><div><h2>Factura con IVA</h2><p class="tenue">Más IVA o IVA incluido</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
-      </a>
-      <a class="carta entra" style="--n:3" href="emitir-boleta-sii.html">
+      <a class="carta entra" style="--n:2" href="emitir-boleta-sii.html">
         <div class="escena pasitos" aria-hidden="true"><span>Servicios online</span><span>Emisor de boleta</span><span class="activo">Por contribuyente<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 11-6.500 1L16 21l-3 1.300-3.300-7L5 19z"/></svg></span><span>Confirmar emisión</span></div>
-        <div class="leyenda"><div><h2>Tu primera boleta en el SII</h2><p class="tenue">Tutorial en ocho pasos</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+        <div class="leyenda"><div><h3>Hacer una boleta</h3><p class="tenue">Tutorial del SII en ocho pasos</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
       </a>
     </div>
+    </section>
+    <section class="seccion" id="facturas" aria-labelledby="t-facturas">
+    <h2 class="entra" id="t-facturas" style="--n:2">Facturas</h2>
+    <div class="lista">
+      <a class="carta entra" style="--n:3" href="factura-con-iva.html">
+        <div class="escena suma" aria-hidden="true"><div class="bloque"><small>Neto</small>100.000</div><div class="bloque iva"><small>IVA 19%</small>19.000</div><div class="bloque total"><small>Total</small>$ 119.000</div></div>
+        <div class="leyenda"><div><h3>Calcular el IVA</h3><p class="tenue">Más IVA o IVA incluido</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      </a>
+      <a class="carta entra" style="--n:4" href="hacer-factura-sii.html">
+        <div class="escena pasitos" aria-hidden="true"><span>Factura electrónica</span><span>Facturador gratuito</span><span class="activo">Con IVA o exenta<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 11-6.500 1L16 21l-3 1.300-3.300-7L5 19z"/></svg></span><span>Firmar y Enviar</span></div>
+        <div class="leyenda"><div><h3>Hacer una factura</h3><p class="tenue">Tutorial del SII en siete pasos</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      </a>
+      <a class="carta entra" style="--n:5" href="hacer-factura-de-compra-sii.html">
+        <div class="escena" aria-hidden="true"><div class="papelito"><b>Factura de compra</b><div><span>Neto</span><span>100.000</span></div><div><span>IVA 19%</span><span>19.000</span></div><div><span>Retenido</span><span>− 19.000</span></div><div><strong>$ 100.000</strong></div></div></div>
+        <div class="leyenda"><div><h3>Factura de compra</h3><p class="tenue">Cuando le compras a una empresa de afuera</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      </a>
+      <a class="carta entra" style="--n:6" href="hacer-factura-exterior-sii.html">
+        <div class="escena" aria-hidden="true"><div class="papelito"><b>Exportación</b><div><span>Diseño web</span><span>1.000</span></div><div><span>IVA</span><span>No lleva</span></div><div><strong>US$ 1.000</strong></div></div></div>
+        <div class="leyenda"><div><h3>Factura al exterior</h3><p class="tenue">Cuando le vendes a un cliente de afuera</p></div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+      </a>
+    </div>
+    </section>
+    <footer class="aviso">Herramienta de apoyo, no asesoría contable. No es un sitio del SII: lo oficial está en <a href="https://www.sii.cl">sii.cl</a>. <a href="terminos.html">Términos y condiciones</a>.</footer>
     </div>
   </main>
+  <script src="menu.js"></script>
 </body>
 </html>
